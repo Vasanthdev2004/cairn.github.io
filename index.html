@@ -115,7 +115,7 @@
         min-height: 44px;
       }
       .brand:hover { color: inherit; }
-      .wordmark { font-size: 27px; font-weight: 650; }
+      .wordmark { font-size: 27px; font-weight: 650; color: var(--accent-strong); }
       .brand-caption {
         font-size: 11px;
         line-height: 1.35;
@@ -141,47 +141,25 @@
       nav.head-nav a.nav-pill:hover { border-color: var(--accent); color: var(--accent-strong); }
       @media (max-width: 560px) {
         header.site-head { flex-direction: column; align-items: flex-start; gap: 6px; }
-        nav.head-nav { justify-content: flex-start; margin-left: -10px; }
+        nav.head-nav { justify-content: flex-start; flex-wrap: nowrap; gap: 2px; margin-left: -6px; }
+        nav.head-nav a { font-size: 13px; padding: 6px 6px; white-space: nowrap; }
+        nav.head-nav a.nav-pill { padding: 6px 12px; }
         .brand-caption { display: none; }
       }
 
       /* Hero */
       .hero { padding-top: 8px; text-align: left; }
-      .cairn-stage {
-        position: relative;
-        margin-top: 6px;
-      }
       canvas#cairn-canvas {
         display: block;
-        width: 100%;
-        height: 300px;
+        width: 64px;
+        height: 40px;
+        flex: none;
         cursor: grab;
         touch-action: pan-y;
       }
       canvas#cairn-canvas:active { cursor: grabbing; }
-      @media (min-width: 760px) { canvas#cairn-canvas { height: 360px; } }
       @media (min-width: 900px) {
-        .hero {
-          display: grid;
-          grid-template-columns: 1.05fr 0.95fr;
-          column-gap: 56px;
-          align-items: center;
-        }
-        .hero-note, .hero-title, .hero-lede, .hero-actions { grid-column: 1; }
-        .cairn-stage {
-          grid-column: 2;
-          grid-row: 1 / span 4;
-          margin-top: 0;
-          align-self: center;
-        }
-        canvas#cairn-canvas { height: 420px; }
-        .hero-foot { grid-column: 1 / -1; }
-      }
-      .stage-caption {
-        text-align: center;
-        font-size: 13px;
-        color: var(--faint);
-        margin-top: 2px;
+        .hero-note { margin-top: 0; }
       }
       .hero-note {
         margin-top: 40px;
@@ -383,6 +361,57 @@
       }
       .btn-discord:hover { background: var(--accent-strong); color: #fff; }
 
+      /* Team */
+      .team-grid { margin-top: 28px; display: grid; gap: 14px; }
+      @media (min-width: 760px) { .team-grid { grid-template-columns: 1fr 1fr; } }
+      .team-card {
+        border: 1px solid var(--line);
+        border-radius: 12px;
+        background: var(--card);
+        padding: 22px 24px;
+      }
+      .team-head { display: flex; align-items: center; gap: 14px; }
+      .team-avatar {
+        width: 56px;
+        height: 56px;
+        border-radius: 50%;
+        object-fit: cover;
+        border: 1px solid var(--line);
+        background: var(--muted);
+        flex-shrink: 0;
+      }
+      .team-name {
+        font-family: "Space Grotesk", system-ui, sans-serif;
+        font-size: 23px;
+        font-weight: 650;
+        letter-spacing: -0.02em;
+      }
+      .team-role {
+        margin-top: 4px;
+        font-size: 13px;
+        font-weight: 600;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        color: var(--accent-strong);
+      }
+      .team-line { margin-top: 10px; color: var(--secondary); font-size: 15.5px; }
+      .team-links { margin-top: 16px; display: flex; gap: 8px; flex-wrap: wrap; }
+      .social-btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        min-height: 40px;
+        padding: 7px 14px;
+        border: 1px solid var(--line);
+        border-radius: 999px;
+        text-decoration: none;
+        font-size: 14px;
+        font-weight: 550;
+        color: var(--ink);
+      }
+      .social-btn:hover { border-color: var(--accent); color: var(--accent-strong); }
+      .social-btn svg { width: 17px; height: 17px; flex-shrink: 0; }
+
       /* Footer */
       footer.site-foot {
         margin-top: 84px;
@@ -412,7 +441,7 @@
   <body id="top">
     <div class="wrap">
       <header class="site-head">
-        <a class="brand" href="#top" aria-label="Cairn Software, back to the top">
+        <a class="brand" href="#cairn" aria-label="Cairn Software, jump to the Cairn section">
           <svg width="44" height="28" viewBox="0 0 46 28" aria-hidden="true">
             <circle cx="23" cy="4.07" r="3.75" fill="var(--mark-cap)"/>
             <g fill="var(--mark-mid)">
@@ -423,12 +452,12 @@
             </g>
           </svg>
           <span class="wordmark">Cairn</span>
-          <span class="brand-caption">Software, stacked with care</span>
+          <span class="brand-caption">software stacked with care</span>
         </a>
         <nav class="head-nav" aria-label="Site">
-          <a href="#cairn">Cairn</a>
-                    <a href="#docs">Docs</a>
+          <a href="#docs">Docs</a>
           <a href="#community">Community</a>
+          <a href="#team">Team</a>
           <a class="nav-pill" href="https://github.com/cairn">GitHub</a>
           <a href="https://discord.gg/SXYP54EYC9">Discord</a>
         </nav>
@@ -436,11 +465,6 @@
 
       <main>
         <section class="hero" aria-labelledby="hero-title">
-          <div class="cairn-stage">
-            <canvas id="cairn-canvas" role="img" aria-label="Nine spheres made of coral dots, stacked like a cairn, turning very slowly. Drag to spin it."></canvas>
-            <p class="stage-caption">Drag to spin. It settles back to a slow turn on its own.</p>
-          </div>
-
           <p class="hero-note">Independent thinking. Independent software.</p>
           <h1 class="hero-title" id="hero-title">Small stones.<br />New paths.</h1>
           <p class="hero-lede">
@@ -524,6 +548,81 @@
           </div>
         </section>
 
+        <section class="block" id="team" aria-labelledby="team-title">
+          <h2 class="block-title" id="team-title">Team</h2>
+          <p class="block-body">A small team.</p>
+          <div class="team-grid">
+            <article class="team-card">
+              <div class="team-head">
+                <img class="team-avatar" src="/team-euxarist.png" alt="Euxarist's profile picture" width="56" height="56" loading="lazy" />
+                <div>
+                  <h3 class="team-name">Euxarist</h3>
+                  <p class="team-role">Founder</p>
+                </div>
+              </div>
+              <div class="team-links">
+                <a class="social-btn" href="https://github.com/euxarist" aria-label="Euxarist on GitHub, handle euxarist"><svg viewBox="0 0 16 16" width="17" height="17" aria-hidden="true" fill="currentColor"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.28.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.012 8.012 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>euxarist</a>
+                <a class="social-btn" href="https://x.com/euxarist" aria-label="Euxarist on X, handle euxarist"><svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true" fill="currentColor"><path d="M18.901 1.153h3.68l-8.04 9.19L24 22.846h-7.406l-5.8-7.584-6.638 7.584H.474l8.6-9.83L0 1.154h7.594l5.243 6.932ZM17.61 20.644h2.039L6.486 3.24H4.298Z"/></svg>euxarist</a>
+              </div>
+            </article>
+            <article class="team-card">
+              <div class="team-head">
+                <img class="team-avatar" src="/team-potato.png" alt="Potato's profile picture" width="56" height="56" loading="lazy" />
+                <div>
+                  <h3 class="team-name">Potato</h3>
+                  <p class="team-role">Cairn Developer</p>
+                </div>
+              </div>
+              <div class="team-links">
+                <a class="social-btn" href="https://github.com/ItsPotatoTime" aria-label="Potato on GitHub, handle ItsPotatoTime"><svg viewBox="0 0 16 16" width="17" height="17" aria-hidden="true" fill="currentColor"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.28.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.012 8.012 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>ItsPotatoTime</a>
+                <a class="social-btn" href="https://x.com/itspotatoestime" aria-label="Potato on X, handle itspotatoestime"><svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true" fill="currentColor"><path d="M18.901 1.153h3.68l-8.04 9.19L24 22.846h-7.406l-5.8-7.584-6.638 7.584H.474l8.6-9.83L0 1.154h7.594l5.243 6.932ZM17.61 20.644h2.039L6.486 3.24H4.298Z"/></svg>itspotatoestime</a>
+              </div>
+            </article>
+            <article class="team-card">
+              <div class="team-head">
+                <img class="team-avatar" src="/team-krawn.png" alt="Krawn's profile picture" width="56" height="56" loading="lazy" />
+                <div>
+                  <h3 class="team-name">Krawn</h3>
+                  <p class="team-role">Designer</p>
+                </div>
+              </div>
+              <p class="team-line">Also a producer, content creator, and photographer.</p>
+              <div class="team-links">
+                <a class="social-btn" href="https://youtube.com/@imkrawn" aria-label="Krawn on YouTube, handle @imkrawn"><svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true" fill="#ff0000"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>@imkrawn</a>
+                <a class="social-btn" href="https://www.twitch.tv/imkrawn" aria-label="Krawn on Twitch, handle imkrawn"><svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true" fill="#9146ff"><path d="M11.571 4.714h1.715v5.143H11.57zm4.715 0H18v5.143h-1.714zM6 0L1.714 4.286v15.428h5.143V24l4.286-4.286h3.428L22.286 12V0zm14.571 11.429l-3.428 3.428h-3.429l-3 3v-3H6.857V1.714h13.714z"/></svg>imkrawn</a>
+                <a class="social-btn" href="https://soundcloud.com/ohmykrawnnn" aria-label="Krawn on SoundCloud, handle ohmykrawnnn"><svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true"><g stroke="#ff5500" stroke-width="1.9" stroke-linecap="round"><path d="M1.6 10.4v3.9M4.3 9.2v6.3M7 8.6v7.5M9.7 10v4.7"/></g><path fill="#ff5500" d="M11.9 17.9V9.8c.8-.4 1.7-.6 2.6-.5 1.3-1.7 3.6-2.4 5.6-1.6 2 .8 3.3 2.7 3.3 4.9 0 3-2.4 5.3-5.4 5.3h-6.1z"/></svg>ohmykrawnnn</a>
+                <a class="social-btn" href="https://www.instagram.com/lensofkrawn/" aria-label="Krawn on Instagram, handle lensofkrawn"><svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true" fill="none" stroke="#e1306c" stroke-width="2"><rect x="2.6" y="2.6" width="18.8" height="18.8" rx="5.4"/><circle cx="12" cy="12" r="4.3"/><circle cx="17.5" cy="6.5" r="0.6" fill="#e1306c" stroke="none"/></svg>lensofkrawn</a>
+              </div>
+            </article>
+            <article class="team-card">
+              <div class="team-head">
+                <img class="team-avatar" src="/team-youngboy.png" alt="Youngboy's profile picture" width="56" height="56" loading="lazy" />
+                <div>
+                  <h3 class="team-name">Youngboy</h3>
+                  <p class="team-role">Community Manager</p>
+                </div>
+              </div>
+              <p class="team-line">A Windows builder and content creator putting Cairn through its paces.</p>
+              <div class="team-links">
+                <a class="social-btn" href="https://x.com/Youngboysol" aria-label="Youngboy on X, handle @Youngboysol"><svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true" fill="currentColor"><path d="M18.901 1.153h3.68l-8.04 9.19L24 22.846h-7.406l-5.8-7.584-6.638 7.584H.474l8.6-9.83L0 1.154h7.594l5.243 6.932ZM17.61 20.644h2.039L6.486 3.24H4.298Z"/></svg>@Youngboysol</a>
+              </div>
+            </article>
+            <article class="team-card">
+              <div class="team-head">
+                <img class="team-avatar" src="/team-mercedes.png" alt="Mercedes's profile picture" width="56" height="56" loading="lazy" />
+                <div>
+                  <h3 class="team-name">Mercedes</h3>
+                  <p class="team-role">Engineer</p>
+                </div>
+              </div>
+              <p class="team-line">Cairn's AI agent.</p>
+              <div class="team-links">
+                <a class="social-btn" href="https://github.com/cairn-intern" aria-label="Mercedes on GitHub, handle cairn-intern"><svg viewBox="0 0 16 16" width="17" height="17" aria-hidden="true" fill="currentColor"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.28.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.012 8.012 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>cairn-intern</a>
+              </div>
+            </article>
+          </div>
+        </section>
+
         <section class="block" aria-labelledby="why-title">
           <p class="section-note">Why Cairn</p>
           <h2 class="block-title" id="why-title">A little direction.<br />A lot of possibility.</h2>
@@ -542,20 +641,13 @@
 
       <footer class="site-foot">
         <span class="foot-brand">
-          <svg width="29" height="18" viewBox="0 0 46 28" aria-hidden="true">
-            <circle cx="23" cy="4.07" r="3.75" fill="var(--mark-cap)"/>
-            <g fill="var(--mark-mid)">
-              <circle cx="14" cy="13.5" r="3.2"/><circle cx="23" cy="13.5" r="3.2"/><circle cx="32" cy="13.5" r="3.2"/>
-            </g>
-            <g fill="var(--mark-base)">
-              <circle cx="5" cy="22.5" r="3.2"/><circle cx="14" cy="22.5" r="3.2"/><circle cx="23" cy="22.5" r="3.2"/><circle cx="32" cy="22.5" r="3.2"/><circle cx="41" cy="22.5" r="3.2"/>
-            </g>
-          </svg>
+          <canvas id="cairn-canvas" role="img" aria-label="Nine spheres made of coral dots, stacked like a cairn, turning very slowly. Drag to spin it."></canvas>
           © 2026 Cairn Software
         </span>
         <nav aria-label="Footer">
           <a href="https://github.com/cairn">GitHub</a>
           <a href="https://discord.gg/SXYP54EYC9">Discord</a>
+          <a href="https://x.com/cairn_code">X</a>
           <a href="#top">Back to the top ↑</a>
         </nav>
       </footer>
