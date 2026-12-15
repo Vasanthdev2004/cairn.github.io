@@ -25,6 +25,7 @@
         --faint: #a39e96;
         --line: #181c231f;
         --accent: #d97757;
+        --capstone: #181c23;
         --accent-strong: #c25e3f;
         --accent-hover: #e58a6b;
         --on-accent: #181c23;
@@ -44,6 +45,7 @@
           --faint: #75706c;
           --line: #f0ece824;
           --accent: #e69a80;
+          --capstone: #f6e3d3;
           --accent-strong: #e69a80;
           --accent-hover: #f0b09c;
           --code-bg: #12151b;
@@ -101,6 +103,11 @@
         min-height: 44px;
       }
       .brand:hover { color: inherit; }
+      /* The capstone colour comes from the --capstone variable:
+         charcoal black #181c23 in the light palette, where the
+         cream #f6e3d3 would vanish on the light background, and
+         cream in the dark palette, exactly as before. */
+      .brand .capstone { fill: var(--capstone); }
       .wordmark { font-size: 27px; font-weight: 650; color: var(--accent-strong); }
       nav.head-nav { display: flex; gap: 4px; flex-wrap: wrap; justify-content: flex-end; }
       nav.head-nav a {
@@ -452,7 +459,7 @@
       <header class="site-head">
         <a class="brand" href="#top" aria-label="Cairn Software, back to the top">
           <svg width="44" height="28" viewBox="0 0 46 28" aria-hidden="true">
-            <circle cx="23" cy="3.5" r="3" fill="#f6e3d3"/>
+            <circle class="capstone" cx="23" cy="3.5" r="3" fill="#f6e3d3"/>
             <g fill="#d97757">
               <circle cx="14" cy="12.5" r="3"/><circle cx="23" cy="12.5" r="3"/><circle cx="32" cy="12.5" r="3"/>
             </g>
@@ -553,8 +560,7 @@
 
         <section class="block" id="team" aria-labelledby="team-title">
           <p class="section-note">Team</p>
-          <h2 class="block-title" id="team-title">Team</h2>
-          <p class="block-body">A small team.</p>
+          <h2 class="block-title" id="team-title">The people building Cairn.</h2>
 
           <div class="team-list">
             <article class="team-card">
@@ -888,9 +894,27 @@
           { back: [150, 74, 50], front: [217, 119, 87] },
           { back: [190, 160, 135], front: [246, 227, 211] }
         ];
+        // In light mode the cream capstone is nearly white and
+        // vanishes on the light background, so tier 2 flips to the
+        // charcoal black #181c23 of the earlier site builds; tiers
+        // 0 and 1 are unchanged. The dark palette above is the
+        // original, untouched.
+        var TIER_COLORS_LIGHT = [
+          { back: [102, 48, 32], front: [168, 85, 60] },
+          { back: [150, 74, 50], front: [217, 119, 87] },
+          { back: [24, 28, 35], front: [24, 28, 35] }
+        ];
+        var schemeQuery = window.matchMedia('(prefers-color-scheme: dark)');
+        function tierColors() {
+          return schemeQuery.matches ? TIER_COLORS : TIER_COLORS_LIGHT;
+        }
+        schemeQuery.addEventListener('change', function () {
+          if (reduced) draw(0);
+        });
         function dotColor(t, tier) {
           // t: 0 in shadow, 1 fully lit, shaded by the light.
-          var c = TIER_COLORS[tier] || TIER_COLORS[1];
+          var palette = tierColors();
+          var c = palette[tier] || palette[1];
           var back = c.back, front = c.front;
           var r = Math.round(back[0] + (front[0] - back[0]) * t);
           var g = Math.round(back[1] + (front[1] - back[1]) * t);

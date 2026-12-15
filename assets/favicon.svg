@@ -1,5 +1,9 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48">
-  <circle cx="24" cy="13" r="4.25" fill="#f6e3d3"/>
+  <style>
+    .capstone { fill: #181c23; }
+    @media (prefers-color-scheme: dark) { .capstone { fill: #f6e3d3; } }
+  </style>
+  <circle class="capstone" cx="24" cy="13" r="4.25" fill="#f6e3d3"/>
   <g fill="#d97757">
     <circle cx="14.5" cy="24" r="4.25"/><circle cx="24" cy="24" r="4.25"/><circle cx="33.5" cy="24" r="4.25"/>
   </g>
