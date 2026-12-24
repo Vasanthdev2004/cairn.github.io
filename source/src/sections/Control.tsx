@@ -1,5 +1,5 @@
 import { useRef } from "react";
-import { CALLS, KNOWN, RULES, SAYS } from "../data/calls";
+import { CALLS, RULES, SAYS } from "../data/calls";
 import { LINKS } from "../data/links";
 import { KNOCKS, STORY, reached } from "../data/story";
 import { useStill } from "../parts/motion";
@@ -39,7 +39,7 @@ export function Control() {
       </div>
       <p className="sr" role="status">{picked === null ? "" : `${SAYS[CALLS[picked].result]} ${CALLS[picked].why}`}</p>
       <div className="terms">
-        <Slab className="auto" seed={27} data-keep data-cue="terms"><h3>New sessions start in Auto.</h3><p>It decides call by call and can block one outright.</p><p className="known">{KNOWN} <a href={LINKS.changelog}>Changelog</a></p></Slab>
+        <Slab className="auto" seed={27} data-keep data-cue="terms"><h3>New sessions start in Auto.</h3><p>It decides call by call and can block one outright.</p></Slab>
         <Slab className="rules" seed={31} data-keep data-cue="terms"><h3>Or set a rule for each tool.</h3><p>
           {RULES.map((r, i) => <span key={r.word}><code>{r.word}</code> {r.says}{i < RULES.length - 1 ? ", " : ". "}</span>)}
           <a href={LINKS.config}>How to set rules</a></p></Slab>
