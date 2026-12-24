@@ -27,6 +27,8 @@ Commit the source together with the built files.
 
 There is no build step on the server. GitHub Actions assembles `dist/` from `index.html`, `assets/`, and `public/` and publishes it to GitHub Pages on pushes to `main` (see `.github/workflows/deploy.yml`). To preview the built page, serve the repository root with any static file server.
 
+Pull requests that touch the site are checked by `.github/workflows/check.yml`: known vulnerabilities, types, and whether the committed page is the one `source/` builds. The same check runs every Monday. Dependabot opens update pull requests once a month. It does not rebuild the page: before merging one that changes `source/`, run `bun run build` on its branch and commit the result.
+
 ## Typefaces
 
 Hubot Sans, one glyph of Mona Sans (the zero) and Iosevka, all under the SIL Open Font License. The licence texts are in `public/fonts/`, and those of the bundled libraries in `public/LICENSES.md`.
