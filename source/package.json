@@ -1,0 +1,24 @@
+{
+  "name": "cairn-site",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "check": "tsc -p .",
+    "build": "vite build && node publish.mjs"
+  },
+  "dependencies": {
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "@phosphor-icons/react": "^2.1.10"
+  },
+  "devDependencies": {
+    "vite": "^7.3.8",
+    "@vitejs/plugin-react": "^5.2.0",
+    "tailwindcss": "^4.3.5",
+    "@tailwindcss/vite": "^4.3.5",
+    "typescript": "^5.9.3",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0"
+  }
+}

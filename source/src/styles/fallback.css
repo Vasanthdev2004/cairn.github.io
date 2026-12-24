@@ -1,0 +1,18 @@
+/* Windows high contrast: the system owns the colours, so the pictures step back */
+@media (forced-colors: active) {
+  .stage [data-stage], .slab > canvas, .hint, .ring { display: none; }
+  main > section, .stage, .ground, .slab, .slab[data-slate] { background: Canvas !important; color: CanvasText; }
+  .summit { --charcoal: CanvasText; } .begin .os { color: CanvasText; }
+  .slab, .stone, .copy, .start, .go, .next { border: 1px solid; }
+  .call[aria-pressed="true"], .ways [aria-pressed="true"] { outline: 3px solid Highlight; }
+  input:checked + span { text-decoration: underline; } .keys[data-off] { visibility: visible !important; } /* the system lays a plate behind every line, so the lines need room */ .origin .vow { margin-top: .5em; font-size: 60px; line-height: 1.35; }
+}
+/* on paper: the words, in ink. The hidden states come out too. "theme" is the first layer, so its important rules win */
+@layer theme { @media print { [hidden] { display: block !important; } .cmd[hidden] { display: flex !important; } } }
+@media print {
+  *, .summit { color: #000 !important; } html, body, main > section, .stage, .ground, .slab, .lines p, .chip, kbd { background: none !important; } html { color-scheme: light; }
+  .skip, .menu, .iris, .ring, .stage [data-stage], .slab > canvas, .figure, .zone, .course, .pile, .term, .work, .os, button:not(.call, .ways button) { display: none !important; }
+  .tall, .stage, .set { position: static !important; } .set, .ground { display: block !important; height: auto !important; min-height: 0 !important; padding-block: 24px !important; } [hidden] { content-visibility: visible !important; }
+  .hero { display: flex; flex-direction: column; padding: 0 !important; } .hero .tall { order: 2; } .origin .vow { font-size: 24px !important; } main h2, h1 { font-size: 34px !important; } .sheet { margin-top: 16px; } .steps { display: block; } .step, .call, .goes p, .people li, .dark { break-inside: avoid; margin-top: 14px; }
+}
+@media (prefers-reduced-motion: reduce) { *, ::before, ::after { transition: none !important; animation: none !important; } }

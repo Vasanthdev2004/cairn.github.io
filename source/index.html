@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Cairn, a coding agent for your terminal</title>
+  <meta name="description" content="Cairn is a coding agent for your terminal. It reads your project, edits the code, and checks the result with your own tools. You bring the model and you set the rules.">
+  <meta name="theme-color" content="#0b0a26">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Cairn">
+  <meta property="og:title" content="Cairn, a coding agent for your terminal">
+  <meta property="og:description" content="You hold the light. It stacks the stones. Cairn reads your project, edits the code, and checks the result with your own tools.">
+  <meta property="og:url" content="https://cairn.github.io/">
+  <meta property="og:image" content="https://cairn.github.io/assets/share.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="A small stone robot holds up a lantern at night, beside stacked stones.">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png">
+  <script>/* links to the sections of the page before this one */ { const now = { "#cairn": "#agent", "#docs": "#install", "#community": "#install" }[location.hash]; if (now) history.replaceState(null, "", now); }</script>
+  <!-- Cairn's own mark: nine stones -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Cstyle%3E.c{fill:%23181c23}@media(prefers-color-scheme:dark){.c{fill:%23f6e3d3}}%3C/style%3E%3Ccircle class='c' cx='24' cy='13' r='4.25'/%3E%3Cg fill='%23d97757'%3E%3Ccircle cx='14.5' cy='24' r='4.25'/%3E%3Ccircle cx='24' cy='24' r='4.25'/%3E%3Ccircle cx='33.5' cy='24' r='4.25'/%3E%3C/g%3E%3Cg fill='%23a8553c'%3E%3Ccircle cx='5' cy='35' r='4.25'/%3E%3Ccircle cx='14.5' cy='35' r='4.25'/%3E%3Ccircle cx='24' cy='35' r='4.25'/%3E%3Ccircle cx='33.5' cy='35' r='4.25'/%3E%3Ccircle cx='43' cy='35' r='4.25'/%3E%3C/g%3E%3C/svg%3E">
+  <!-- The page tells its story while you scroll, unless you asked for less motion or strong contrast, or the window is too low for a stage. Set before anything is laid out, so that nothing jumps.
+       On a phone the bars come and go: there only a new width counts. If the page itself does not start within five seconds, everything is unfolded instead; and if it starts later and nobody has scrolled yet, the story begins after all -->
+  <script>(function (d) { var on = "(prefers-reduced-motion: no-preference) and (forced-colors: none) and ", q = matchMedia(on + "(min-height: 600px)," + on + "(min-width: 901px) and (min-height: 540px)"), wide = innerWidth, set = function (e) { if (e && innerWidth === wide && matchMedia("(pointer: coarse)").matches && !matchMedia("(prefers-reduced-motion: reduce)").matches) return; wide = innerWidth; if (q.matches) d.dataset.story = ""; else delete d.dataset.story; }; set(); q.addEventListener("change", set); setTimeout(function () { if ("ready" in d.dataset) return; q.removeEventListener("change", set); delete d.dataset.story; new MutationObserver(function (_, m) { m.disconnect(); if (scrollY > 10) return; set(); q.addEventListener("change", set); }).observe(d, { attributeFilter: ["data-ready"] }); }, 5000); })(document.documentElement)</script>
+  <!-- without a script nothing is folded away, and controls that could not answer are not shown -->
+  <noscript><style>@layer theme{[hidden]{display:block!important}.cmd[hidden]{display:flex!important}}.copy,.os,.hint,.zone,.menu,.work,.not{display:none!important}.hero>.set{height:auto!important;min-height:0!important}</style></noscript>
+</head>
+<body><div id="root"><!--words--></div><script type="module" src="/src/main.tsx"></script></body>
+</html>

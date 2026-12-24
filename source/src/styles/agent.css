@@ -1,0 +1,35 @@
+.agent { --sky: linear-gradient(#0b0a26, #1c2264 60%, #15143f); }
+.agent .set { padding-top: 104px; padding-bottom: 64px; display: grid; grid-template-columns: minmax(0, 1fr); }
+.agent h2 { font-size: calc((100vw - 2 * var(--m)) / 14.9); white-space: nowrap; }
+.agent .head p { max-width: 34em; margin-top: 22px; font-size: clamp(17px, 1.32vw, 32px); line-height: 1.45; color: #dcdcf6; }
+.agent .figure { height: 420px; }
+.steps { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; align-items: start; } .pile, .stops, .term { display: none; } .course { margin-top: 18px; } .course small { font-size: 14px; color: var(--soft); }
+.job { padding: 18px 24px 20px; }
+.job h3 { font-size: 24px; line-height: 1.2; font-weight: 550; letter-spacing: -.015em; }
+.job .note { margin-top: 5px; color: var(--soft); font-size: 16px; line-height: 1.4; text-wrap: pretty; }
+.lines { margin-top: 14px; font: 400 16px/1.45 var(--mono); word-spacing: 0; } .roll { position: relative; display: grid; }
+.lines p { overflow-wrap: anywhere; }
+.lines .says { font: 400 16px/1.45 "Hubot Sans", sans-serif; word-spacing: .07em; margin: 8px 0; }
+.lines .you > span:first-child { color: var(--fire); }
+.lines .hinted { margin-top: 6px; color: var(--soft); } .lines kbd { font: inherit; font-size: 14px; margin-left: 8px; padding: 1px 7px; background: #29286b; color: var(--ink); }
+.lines .chip { display: table; margin-top: 8px; padding: 1px 8px; background: #29286b; color: var(--soft); font-size: 15px; }
+.lines .tool { margin-top: 4px; } .lines .tool b { font-weight: 500; } .lines .tool em { font-style: normal; color: var(--dim); margin-left: 12px; }
+.lines .plan { display: flex; gap: 12px; padding: 3px 0; } .lines .plan i { font-style: normal; color: var(--dim); } .lines .plan + .you { margin-top: 12px; }
+.lines .code { display: flex; gap: 12px; padding: 0 8px; color: var(--soft); } .lines .code i { flex: none; width: 18px; font-style: normal; color: var(--dim); } .lines code { white-space: pre-wrap; }
+.lines .code[data-mark="add"] { background: #17503f; color: #d6ffe6; } .lines .code[data-mark="cut"] { background: #57203a; color: #ffdbe0; } .lines .code[data-mark="look"] { background: #3a3990; color: var(--ink); }
+.lines .code[data-mark] i { color: inherit; }
+.lines .test { display: flex; gap: 12px; } .lines .test i { flex: none; font-style: normal; color: #7be0ac; } .lines .test[data-ok="false"] i { color: #ff9aa5; }
+.job .verb { font-size: 18px; margin-bottom: 4px; }
+/* the whole job as it stands in a terminal: only in the story, where the boards come together */
+.term { padding: 20px 28px 22px; } .term .top { font: 400 16px/1.45 var(--mono); word-spacing: 0; } .term .top span { color: var(--fire); } .term .top small { font: 400 14px "Hubot Sans", sans-serif; color: var(--dim); } .term .lines { margin-top: 6px; } .term .lines .plan { padding: 1px 0; } .term .lines .plan + .you { margin-top: 6px; } .term .lines .says { margin: 5px 0; } .term .test { padding-left: 12px; }
+/* finished stops: a stack of fired stones, each a little narrower than the one below */
+.laid { display: flex; align-items: center; gap: 14px; height: 40px; margin-block: 0 var(--px); padding: 0 22px; font: 400 15px var(--mono); word-spacing: 0; color: var(--ink); cursor: pointer; }
+.laid b { flex: none; font-weight: 500; } .laid span { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } .laid small { font: 400 15px "Hubot Sans", sans-serif; color: #ffd9c4; }
+.laid[data-n="0"] { margin-inline: var(--px); } .laid[data-n="1"] { margin-inline: 6% 1%; } .laid[data-n="2"] { margin-inline: 2% 7%; } .laid[data-n="3"] { margin-inline: 9% 4%; } .laid[data-n="4"] { margin-inline: 5% 11%; }
+.laid:hover { color: #fff; } .laid:hover span { text-decoration: underline; text-underline-offset: 4px; }
+@media (max-width: 900px) { .agent .set { padding-top: 96px; } .agent h2 { font-size: calc((100vw - 2 * var(--m)) / 8.8); white-space: normal; } .agent .head p { font-size: 19px; } }
+@media (max-width: 600px) {
+  .agent .set { padding-top: 84px; padding-bottom: 28px; } .agent .figure { height: 260px; } .agent .head p { font-size: 16px; margin-top: 14px; line-height: 1.4; }
+  .steps { grid-template-columns: minmax(0, 1fr); gap: 14px; } .job { padding: 14px 14px 16px; }
+  .job h3 { font-size: 20px; } .job .note { font-size: 15px; } .lines { font-size: 14px; } .lines .says { font-size: 15px; } .lines .code { padding: 0 4px; gap: 8px; }
+}

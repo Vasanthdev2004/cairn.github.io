@@ -1,0 +1,79 @@
+@font-face { font-family: "Hubot Sans"; src: url("../fonts/hubot-sans.woff2") format("woff2"); font-weight: 200 900; font-display: block; }
+/* Hubot Sans has only a zero with a bar, and "0.5.0" in a headline then looks crossed out. This one glyph comes from its sister, Mona Sans. Code keeps its slashed zero */
+@font-face { font-family: "Hubot Sans"; src: url("../fonts/zero.woff2") format("woff2"); font-weight: 200 900; font-display: block; unicode-range: U+30; }
+@font-face { font-family: "Iosevka"; src: url("../fonts/iosevka-400.woff2") format("woff2"); font-weight: 400; font-display: block; }
+@font-face { font-family: "Iosevka"; src: url("../fonts/iosevka-500.woff2") format("woff2"); font-weight: 500; font-display: block; }
+
+/* the robot's fist, on the grid of the pictures. It holds the lantern where the visitor may move the light */
+:root {
+  --fist: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='33' height='30' viewBox='0 0 11 10' shape-rendering='crispEdges'%3E%3Cpath fill='%23140d1c' d='M2 0h6v1h1v1h1v5H9v1H8v2H3V8H2V7H1V2h1z'/%3E%3Cpath fill='%23b79c7c' d='M2 2h7v5H8v1H7v1H4V8H3V7H2z'/%3E%3Cpath fill='%23efdcb8' d='M2 1h6v1H2zM2 2h1v1H2zM4 2h1v1H4zM6 2h1v1H6z'/%3E%3Cpath fill='%23614a45' d='M3 2h1v2H3zM5 2h1v2H5zM7 2h1v2H7zM2 5h6v1H2z'/%3E%3C/svg%3E");
+  --night: #0b0a26; --slab: #100f33; --slab-edge: #35347a; --rule: #2b2a66;
+  --ink: #f5f1ec; --soft: #c3c5ec; --dim: #a3a6da;
+  --fire: #ffb547; --fire-top: #ffdf9b; --fire-low: #cf7a22; --coal: #2a1405;
+  /* one pixel of the pictures, and the outer margin */
+  --px: 3px; --m: 56px;
+  /* on very large windows the small text and its panels grow by this much */
+  --z: 1;
+  --mono: "Iosevka", ui-monospace, "Cascadia Mono", Consolas, monospace;
+}
+@media (min-width: 1800px) { :root { --m: 72px; --px: 4px; --z: 1.18; } }
+@media (min-width: 2200px) { :root { --m: 96px; --px: 5px; --z: 1.45; } }
+@media (max-width: 900px) { :root { --m: 40px; } }
+@media (max-width: 600px) { :root { --m: 20px; --px: 2px; } }
+
+@layer base {
+  html { background: var(--night); color: var(--ink); color-scheme: dark; -webkit-text-size-adjust: 100%; }
+  body { margin: 0; font: 400 17px/1.5 "Hubot Sans", "Segoe UI", system-ui, sans-serif; word-spacing: .07em; -webkit-font-smoothing: antialiased; }
+  button { font: inherit; color: inherit; cursor: pointer; text-align: inherit; }
+  a { color: inherit; text-decoration: none; }
+  code { font-family: var(--mono); word-spacing: 0; }
+  :focus-visible { outline: 2px solid var(--fire); outline-offset: 3px; }
+  ::selection { background: var(--fire); color: var(--coal); }
+}
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.skip { position: fixed; z-index: 30; left: 12px; top: -80px; padding: 12px 18px; background: var(--fire); color: var(--coal); font-weight: 600; }
+.skip:focus { top: 12px; }
+
+/* every section is a place of its own: the picture fills its stage and lies behind the words. The rules in these files are the page at rest, as paper, a page without
+   a script and a reader who wants less motion get it: normal heights, everything unfolded. story.css makes it stand still in the window and tell its story */
+main > section, .stage { position: relative; isolation: isolate; background: var(--sky); }
+.stage { overflow: hidden; } .set { padding-inline: var(--m); } .iris { display: none; }
+.place { position: absolute; inset: 0; z-index: -1; overflow: hidden; }
+.place canvas { display: block; max-width: none; image-rendering: pixelated; }
+.figure { min-width: 0; min-height: 0; }
+.sheet, .course, .term, .calls, .answer, .rules, .issue, .ways, .models .lead, .choice, .crew, .begin, .ground { zoom: var(--z); }
+main h2 { font-weight: 500; letter-spacing: -.034em; line-height: .98; font-variant-ligatures: none; text-wrap: balance; margin-left: -.03em; }
+main h2 ~ p, .begin .lead { text-wrap: pretty; }
+
+/* slate. The canvas draws the stone; without it a plain dark slab stays */
+.slab { position: relative; isolation: isolate; margin: var(--px); background: var(--slab); box-shadow: 0 calc(var(--px) * -1) 0 var(--slab-edge), 0 var(--px) 0 var(--slab), calc(var(--px) * -1) 0 0 var(--slab), var(--px) 0 0 var(--slab); }
+.slab[data-slate] { background: none; box-shadow: none; }
+.slab > canvas { position: absolute; z-index: -1; max-width: none; image-rendering: pixelated; pointer-events: none; }
+
+/* the one amber button, and the plain stone one */
+.copy, .stone, .start { font-weight: 600; font-size: 16px; }
+.copy, .start { color: var(--coal); background: var(--fire); box-shadow: inset 0 var(--px) 0 var(--fire-top), inset 0 calc(var(--px) * -1) 0 var(--fire-low); }
+.copy:hover, .start:hover { background: #ffc566; }
+.copy:active, .start:active { box-shadow: inset 0 var(--px) 0 var(--fire-low); }
+.copy:active span { position: relative; top: 1px; }
+.stone { min-height: 44px; padding: 0 18px; background: #2c2b70; box-shadow: inset 0 var(--px) 0 #5150ad, inset 0 calc(var(--px) * -1) 0 #1a1947; }
+.stone:hover { background: #38378c; }
+.stone:active { box-shadow: inset 0 var(--px) 0 #1a1947; }
+
+/* the install line */
+.line { display: flex; align-items: center; min-height: 50px; }
+.cmds { flex: 1; min-width: 0; }
+.cmd { display: flex; gap: 10px; padding: 0 6px 0 16px; font: 400 14px/1.35 var(--mono); word-spacing: 0; }
+.cmd code { font: inherit; overflow-wrap: anywhere; }
+.sign { color: var(--dim); user-select: none; }
+.copy { flex: none; align-self: stretch; min-width: 92px; margin: 5px; padding: 0 18px; text-align: center; }
+.os { display: flex; flex-wrap: wrap; gap: 0 20px; margin: 10px 0 0 var(--px); font-size: 15px; color: var(--soft); }
+.os label { position: relative; cursor: pointer; padding: 3px 0; }
+.os input { position: absolute; inset: 0; opacity: 0; cursor: pointer; margin: 0; }
+.os span { border-bottom: 2px solid transparent; padding-bottom: 2px; }
+.os label:hover span { color: var(--ink); }
+.os input:checked + span { color: var(--ink); border-color: var(--fire); }
+.os input:focus-visible + span { outline: 2px solid var(--fire); outline-offset: 4px; }
+
+.by-touch { display: none; }
+@media (hover: none) { .by-mouse, .with-keys { display: none; } .by-touch { display: inline; } }

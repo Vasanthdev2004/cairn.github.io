@@ -1,0 +1,157 @@
+/* THE STORY. Only on a screen, only when index.html has set data-story on <html> (not for less motion, high contrast, or a window too low for a stage).
+   A section is a tall box, its stage stands still in the window. When what happens stands in src/data/story.ts, never here.
+   100lvh: the picture reaches below the bars of a phone. 100svh: the words never do. */
+@media screen {
+  [data-story] { overflow-anchor: none; --top: 84px; --foot: 32px; } [data-story] main { --k: 1; }
+  [data-story] main > section { background: none; scroll-margin-top: calc(var(--at, 0) * var(--k) * -100svh); }
+  [data-story] main > section + section { margin-top: calc(-100lvh - var(--over) * var(--k) * 100svh); }
+  [data-story] .tall, [data-story] .hero .tall { position: relative; inset: auto; height: calc(100lvh + var(--long) * var(--k) * 100svh + var(--lead, 0px)); }
+  [data-story] .stage, [data-story] .hero .stage { position: sticky; top: 0; height: 100lvh; }
+  [data-story] main .stage > .set { height: 100svh; min-height: 0; padding-top: var(--top); padding-bottom: var(--foot); }
+  [data-story] .hero > .set { position: absolute; inset: 0 0 auto; }
+
+  /* one place over the other. Only what can be seen takes the mouse: the tall boxes lie over each other */
+  [data-story] :where(main > section, .tall, .stage, .set, .head) { pointer-events: none; }
+  [data-story] :where(.ground, .hero .stage, .hero > .set > *, .stage[data-is="here"], .stage[data-is="here"] > .set > :not(.head), .stage[data-is="here"] > .set > .head > *) { pointer-events: auto; }
+  [data-story] .stage[data-is="wait"] { opacity: 0; }
+  [data-story] .stage[data-gone] { transform: translateY(-102%); }
+  /* while a place comes, its picture decides which of its pixels are there already. A still picture simply grows clear */
+  [data-story] .stage[data-is="rise"] { background: none; } [data-story] .stage[data-is="rise"]:not([data-live], [data-by="dark"]) { opacity: var(--rise, 0); }
+  /* the way through the gate: the old place lies on top, and the new one is seen through its opening */
+  [data-story] main > section[data-above] { z-index: 1; } [data-story] [data-above] .stage { background: none; } [data-story] [data-above] .stage:not([data-live]) { opacity: calc(1 - var(--rise, 0)); }
+  [data-story] .stage[data-by="gate"][data-is="rise"] { background: var(--sky); opacity: 1; }
+  /* the dark: what draws in and opens again lies over the old place first, then over the new one, and the words of the dark over both */
+  [data-story] .stage[data-by="dark"][data-is="rise"]:not([data-open]) > :not(.iris, .dark) { opacity: 0; pointer-events: none; }
+  [data-story] .stage[data-is="rise"] > .iris { display: block; position: absolute; z-index: 2; inset: 0; will-change: transform; }
+  [data-story] .stage > .dark { position: absolute; z-index: 3; inset: 0 0 auto; height: 100svh; display: grid; align-items: center; padding: var(--top) var(--m) var(--foot); pointer-events: none; }
+
+  /* words are lit. --in and --out are 0 to 1 and come from the timeline */
+  [data-story] [data-cue] { opacity: calc(var(--in, 0) * (1 - var(--out, 0))); }
+  [data-story] [data-dark], [data-story] [data-out] { pointer-events: none; }
+  [data-story] .sweep { opacity: calc(1 - var(--out, 0)); padding-bottom: .16em; margin-bottom: -.16em; }
+  [data-story] .sweep:not([data-lit]) { --at-: calc(var(--in, 0) * 150%); color: transparent; background: linear-gradient(102deg, var(--ink) calc(var(--at-) - 46%), var(--fire) calc(var(--at-) - 17%), rgb(200 196 255 / .17) var(--at-)); -webkit-background-clip: text; background-clip: text; }
+  [data-story] .sweep[data-dark] { opacity: 0; }
+
+  /* 2. the trail */
+  [data-story] .agent { --title: min(calc((100vw - 2 * var(--m)) / 14.9), 12.5svh); }
+  [data-story] .agent .set { --stone: 43px; --sheet: calc(600px * var(--z)); grid-template-columns: minmax(0, 1fr) var(--sheet); grid-template-rows: auto minmax(0, 1fr) auto; column-gap: 48px; }
+  [data-story] .agent .head { grid-column: 1 / -1; grid-row: 1; } [data-story] .agent h2 { font-size: var(--title); }
+  [data-story] .agent .head p { max-width: min(34em, calc(100% - var(--sheet) - 48px)); margin-top: min(22px, 2.2svh); }
+  [data-story] .agent .figure { grid-column: 1; grid-row: 2; height: auto; margin-top: 12px; }
+  [data-story] .sheet { grid-column: 2; grid-row: 1 / 3; align-self: end; margin-top: calc((var(--title) + 20px) / var(--z)); position: relative; min-height: 0; max-height: 100%; display: grid; }
+  [data-story] .steps { display: contents; } [data-story] .step { grid-area: 1 / 1; align-self: end; min-height: 0; margin-bottom: calc(var(--n) * var(--stone)); opacity: 0; pointer-events: none; transform: translateY(-14px); transition: transform .26s steps(5); }
+  [data-story] .step[data-now] { opacity: 1; pointer-events: auto; transform: none; }
+  [data-story] .step[data-past] { transform: translateY(24px); }
+  [data-story] .job .lines { overflow: hidden; max-height: var(--room); } [data-story] .roll { transition: transform .24s steps(6); }
+  [data-story] .job .w:not(.on) { color: transparent !important; background: none; } [data-story] .job svg.w:not(.on) { opacity: 0; } [data-story] .w.hot { color: var(--fire); }
+  [data-story] .job .row:not([data-on]) { background: none !important; }
+  [data-story] .step { --room: calc((100svh - var(--top) - var(--foot) - 100px - var(--title) - 20px - 128px) / var(--z) - var(--n, 0) * var(--stone)); }
+  [data-story] .pile { grid-area: 1 / 1; align-self: end; display: flex; flex-direction: column-reverse; } [data-story] .laid { height: calc(var(--stone) - var(--px)); opacity: 0; pointer-events: none; }
+  [data-story] .laid[data-past] { opacity: 1; pointer-events: auto; animation: laid .26s steps(5); }
+  @keyframes laid { from { transform: translateY(-20px); } }
+  [data-story] .course { grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: end; gap: 0 24px; margin: min(36px, 3.2svh) 0 0; } [data-story] .course small { padding-bottom: 10px; }
+  [data-story] .stops { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 12px; }
+  .stops button { display: grid; gap: 8px; width: 100%; min-height: 48px; padding: 6px 0; font-size: 18px; color: var(--soft); }
+  .stops i { position: relative; height: calc(var(--px) * 4); background: #25245f; box-shadow: inset 0 var(--px) 0 #4948a0; }
+  .stops button:hover { color: var(--ink); } .stops button:hover i { background: #38378c; }
+  .stops [data-past] i { background: #a8553c; box-shadow: inset 0 var(--px) 0 #e39a78; }
+  .stops [aria-current] { color: var(--ink); font-weight: 600; } .stops [aria-current] i::before { content: ""; position: absolute; inset: 0; background: var(--fire); box-shadow: inset 0 var(--px) 0 var(--fire-top), inset 0 calc(var(--px) * -1) 0 var(--fire-low); transform: scaleX(var(--walked, 0)); transform-origin: 0 0; }
+  /* the boards come together: from where the pile lies it opens to its whole size */
+  [data-story] .term { display: block; grid-area: 1 / 1 / -1 / -1; align-self: center; justify-self: end; width: min(100%, 980px); --shut: calc(1 - var(--in, 0)); opacity: calc(min(1, var(--in, 0) * 5) * (1 - var(--out, 0))); clip-path: inset(calc(var(--shut) * 78%) -8px calc(var(--shut) * 6% - 8px * var(--in, 0)) calc(var(--shut) * 40% - 8px * var(--in, 0))); }
+
+  /* 3. the gate */
+  [data-story] .control .set { grid-template-columns: calc(300px * var(--z)) minmax(0, 1fr) calc(300px * var(--z)); grid-template-rows: minmax(0, 1fr) auto; column-gap: 40px; }
+  [data-story] .control .head { grid-area: 1 / 1 / 2 / -1; align-self: start; z-index: 1; padding-top: 2svh; } [data-story] .control h2 { font-size: min(8.4vw, 17svh); } [data-story] .control .head p { margin-top: 2.4svh; }
+  [data-story] .control .figure { grid-area: 1 / 2; height: auto; margin: 0; }
+  [data-story] .calls { grid-area: 1 / 1; align-content: center; } [data-story] .calls + .calls { grid-area: 1 / 3; }
+  [data-story] .call em { display: none; } [data-story] .call[data-now]::before { content: ""; position: absolute; left: 0; top: 12px; bottom: 12px; width: var(--px); background: var(--fire); } [data-story] .call[data-now] b { color: var(--fire); }
+  [data-story] .answer { grid-area: 2 / 1 / 3 / -1; display: grid; padding-top: 14px; min-height: 100px; } [data-story] .answer p { grid-area: 1 / 1; opacity: 0; pointer-events: none; } [data-story] .answer p[data-now] { opacity: 1; pointer-events: auto; }
+  [data-story] .rules { grid-area: 1 / 1; margin: 0; } [data-story] .issue { grid-area: 1 / 3; align-self: center; margin-block: 0; }
+
+  /* 4. the valley */
+  [data-story] .keepgoing h2 { font-size: min(calc((100vw - 2 * var(--m)) / 13.9), 11svh); } [data-story] .keepgoing .head p { margin-top: min(16px, 1.6svh); }
+
+  /* 5. the fire */
+  [data-story] .models .set { align-items: stretch; min-height: 0; } [data-story] .models .figure { margin: calc(var(--top) * -1) 0 calc(var(--foot) * -1) calc(var(--m) * -1); }
+  [data-story] .models .side { display: flex; flex-direction: column; justify-content: center; min-height: 0; } [data-story] .models h2 { font-size: min(8vw, 13svh); } [data-story] .models .lead { margin-top: min(22px, 2.2svh); } [data-story] .choice { margin-top: min(30px, 3svh); }
+  [data-story] .goes { display: grid; grid-template-columns: minmax(0, 1fr); margin-top: min(26px, 2.6svh); min-height: 60px; font-size: 20px; } [data-story] .goes p { grid-area: 1 / 1; opacity: 0; pointer-events: none; } [data-story] .goes p[data-now] { opacity: 1; } [data-story] .goes .of { position: absolute; clip-path: inset(50%); } [data-story] .goes strong { display: block; font-weight: 600; }
+  [data-story] .keys { margin-top: 12px; } [data-story] .keys[data-off] { visibility: hidden; }
+
+  /* 6. the camp. In the dark first, then under the five faces, each name under its own */
+  [data-story] .promise { max-width: 17em; margin-inline: auto; text-align: center; font-size: clamp(26px, min(3.4vw, 5.4svh), 76px); } [data-story] .promise span + span { margin-top: .22em; }
+  [data-story] .team .set { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr) auto; padding-top: calc(var(--top) + 20px); } [data-story] .team h2 { font-size: min(calc((100vw - 2 * var(--m)) / 12.6), 11svh); text-align: center; white-space: nowrap; }
+  [data-story] .team .figure { grid-area: 2 / 1; margin: 0; } [data-story] .crew { grid-area: 3 / 1; } [data-story] .people { --col: max(calc(var(--px) * 43.6 / var(--z)), 158px); display: grid; grid-template-columns: repeat(5, var(--col)); gap: 0; justify-content: center; margin: 0; } [data-story] .people li { display: block; padding: 0 7px; border: 0; text-align: center; }
+  [data-story] .where { justify-content: center; margin: 6px -22px 0; } [data-story] .join { margin-top: 14px; text-align: center; }
+
+  /* 7. the summit */
+  [data-story] .summit .set { padding-top: calc(var(--top) + 2svh); min-height: 0; } [data-story] .summit h2 { font-size: min(calc((100vw - 2 * var(--m)) / 4.89), 34svh); } [data-story] .begin { padding-top: min(68px, 6svh); } [data-story] .summit .figure { min-height: 0; }
+
+  @media (max-height: 820px) and (min-width: 901px) {
+    [data-story] .agent .set { --stone: 15px; } [data-story] .laid { height: 12px; padding: 0; } [data-story] .laid > :not(canvas) { display: none; } [data-story] { --top: 76px; --foot: 24px; }
+    [data-story] .job { padding: 14px 20px 14px; } [data-story] .job h3 { font-size: 21px; } [data-story] .job .note, [data-story] .job .lines { font-size: 15px; } [data-story] .job .lines { margin-top: 10px; } [data-story] .term { padding-block: 14px; } [data-story] .term .lines { font-size: 15px; line-height: 1.38; }
+    [data-story] .call { min-height: 58px; padding-block: 7px; } [data-story] .call b { font-size: 17px; } [data-story] .answer strong { font-size: 32px; } [data-story] .answer { min-height: 82px; padding-top: 8px; } [data-story] .rules, [data-story] .issue p { font-size: 16px; }
+    [data-story] .ways b { font-size: 20px; } [data-story] .ways button { padding-top: 10px; } [data-story] .ways code { margin-top: 3px; } [data-story] .ways span { margin-top: 5px; font-size: 15px; }
+    [data-story] .names { font-size: 27px; } [data-story] .goes { font-size: 18px; min-height: 54px; } [data-story] .keys { margin-top: 8px; font-size: 16px; }
+    [data-story] .people p { font-size: 15px; line-height: 1.35; } [data-story] .join { margin-top: 8px; font-size: 16px; }
+  }
+  @media (max-height: 620px) and (min-width: 901px) { [data-story] .models h2 { font-size: 52px; } [data-story] .names { font-size: 23px; } [data-story] .models .lead { font-size: 17px; } }
+  @media (max-width: 1100px) and (min-width: 901px) { [data-story] .agent .set { --sheet: 500px; column-gap: 24px; } [data-story] .control .set { grid-template-columns: 240px minmax(0, 1fr) 240px; column-gap: 24px; } }
+
+  /* upright windows: the picture has the upper half, the words stand on the lower edge, one after the other in the same place */
+  @media (max-width: 900px) {
+    [data-story] { --top: 64px; --foot: 28px; --pic: calc(50svh - var(--top)); } [data-story] main { --k: var(--phone); }
+    [data-story] main .stage > .set { grid-template-columns: minmax(0, 1fr); grid-template-rows: minmax(0, 1fr) auto; column-gap: 0; }
+    [data-story] main .stage > .set > .figure { grid-area: 1 / 1; margin: 0; }
+    [data-story] main .stage > .set > .head { grid-area: 1 / 1 / 3 / 2; align-self: end; }
+
+    [data-story] main .agent .set { --stone: 15px; --sheet: 100%; grid-template-rows: var(--pic) auto minmax(0, 1fr); } [data-story] main .agent .set > .head { grid-area: 2 / 1 / 4 / 2; align-self: start; padding-top: 3svh; } [data-story] .agent h2 { font-size: min(13.4vw, 8.6svh); white-space: normal; } [data-story] .agent .head p { max-width: 34em; }
+    [data-story] main .course { grid-area: 2 / 1; position: relative; margin-top: 10px; grid-template-columns: minmax(0, 1fr); } [data-story] main .course small { position: absolute; right: 0; bottom: calc(100% + 2px); padding: 0; } [data-story] .sheet { grid-area: 3 / 1; align-self: stretch; margin-top: 24px; } [data-story] .step { --room: calc((100svh - var(--top) - var(--foot) - var(--pic) - 82px * var(--z) - 118px * var(--z) - var(--n, 0) * 15px) / var(--z)); align-self: start; margin: calc(var(--n) * var(--stone)) 0 0; } [data-story] .pile { align-self: start; flex-direction: column; }
+    [data-story] .laid { height: 12px; padding: 0; } [data-story] .laid > :not(canvas) { display: none; } [data-story] .laid { pointer-events: none !important; } [data-story] .job { min-height: min(31svh, 300px); }
+    [data-story] .term { grid-area: 1 / 1 / -1 / -1; width: 100%; }
+
+    [data-story] main .control .set { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-template-rows: minmax(0, 1fr) auto auto; column-gap: 14px; } [data-story] main .control .set > .figure { grid-area: 1 / 1 / 2 / 3; } [data-story] main .control .set > .head { grid-area: 1 / 1 / 4 / 3; align-self: end; } [data-story] .control h2 { font-size: min(15vw, 9.4svh); }
+    [data-story] .answer { grid-area: 2 / 1 / 3 / 3; padding-bottom: 14px; } [data-story] .calls { grid-area: 3 / 1; align-content: start; } [data-story] .calls + .calls { grid-area: 3 / 2; margin: 0; }
+    [data-story] .terms { display: block; grid-area: 1 / 1 / 4 / 3; align-self: end; } [data-story] :is(.rules, .issue) { margin-top: 16px; }
+
+    [data-story] .keepgoing h2 { font-size: min(11vw, 8svh); } [data-story] .keepgoing .head p { max-width: 30em; } [data-story] .ways { grid-area: 2 / 1; grid-template-columns: minmax(0, 1fr); gap: min(14px, 1.2svh); } [data-story] .ways li:last-child { grid-column: auto; }
+    [data-story] .ways button { padding: min(9px, .9svh) 0 0; } [data-story] .ways code { margin: 0; } [data-story] .ways span { margin-top: 2px; }
+
+    [data-story] main .models .set > .figure { margin: calc(var(--top) * -1) calc(var(--m) * -1) 0; } [data-story] .models .side { grid-area: 2 / 1; justify-content: flex-end; } [data-story] .models h2 { font-size: min(17vw, 8.6svh); max-width: 7em; }
+
+    [data-story] main .team .set { grid-template-rows: auto minmax(0, 1fr) auto; padding-top: calc(var(--top) + 6px); } [data-story] main .team .set > .head { grid-area: 1 / 1; align-self: start; } [data-story] .team h2 { font-size: min(11.6vw, 7svh); white-space: normal; } [data-story] main .team .set > .figure { grid-area: 2 / 1; }
+    [data-story] .people { grid-template-columns: minmax(0, 1fr); } [data-story] .people li { display: grid; padding: min(9px, .9svh) 0; text-align: start; } [data-story] .where { margin: 0; justify-content: flex-end; } [data-story] .join { text-align: start; margin-top: 8px; }
+
+    [data-story] main .summit .set { grid-template-rows: auto minmax(0, 1fr) auto; padding-top: calc(var(--top) + 22px); } [data-story] .summit h2 { grid-area: 1 / 1; font-size: calc((100vw - 2 * var(--m)) / 4.89); } [data-story] main .summit .set > .figure { grid-area: 2 / 1; } [data-story] .begin { grid-area: 3 / 1; margin: 0 calc(var(--m) * -1) calc(var(--foot) * -1); padding: 16px var(--m) calc(var(--foot) + 6px); color: var(--ink); background: #1d1028; } [data-story] .begin :is(.os, .not) { color: #ecd6dc; } [data-story] .begin :is(.os input:checked + span, .os label:hover span) { color: var(--ink); border-color: var(--fire); }
+  }
+  /* an upright tablet has room for larger small print */
+  @media (min-width: 601px) and (max-width: 900px) and (min-height: 960px) { [data-story] { --z: 1.18; } [data-story] main .head > p { font-size: 20px; } [data-story] .answer { padding-bottom: 22px; } }
+  @media (max-width: 600px) {
+    [data-story] { --top: 58px; --foot: 14px; --pic: calc(46svh - var(--top)); }
+    [data-story] .stops { gap: 6px; } .stops button { font-size: 15px; gap: 6px; min-height: 44px; } [data-story] .sheet { margin-top: 14px; }
+    [data-story] .job { padding: 12px 14px 12px; } [data-story] .job h3 { font-size: 19px; } [data-story] .job .note { font-size: 14.5px; line-height: 1.32; margin-top: 3px; } [data-story] .job .lines { margin-top: 8px; font-size: 13.5px; line-height: 1.4; }
+    [data-story] .term { padding: 12px 14px; } [data-story] .term .lines { font-size: 13.5px; line-height: 1.42; } [data-story] .term .says { font-size: 14.5px; line-height: 1.36; margin-block: 6px; }
+    [data-story] .answer { padding: 10px 0 12px; font-size: 16px; line-height: 1.32; min-height: 106px; } [data-story] .answer strong { font-size: 28px; } [data-story] main .control .set { column-gap: 8px; }
+    [data-story] .calls { gap: 5px; } [data-story] .call { min-height: 0; height: min(76px, 9.6svh); padding: 5px 10px; } [data-story] .call b { font-size: 15.5px; line-height: 1.15; } [data-story] .call span { display: block; font-size: 13.5px; line-height: 1.2; }
+    [data-story] :is(.rules, .issue) { margin-top: 10px; padding: 12px 16px 14px; } [data-story] :is(.rules, .issue) p { font-size: 15.5px; line-height: 1.4; }
+    [data-story] .ways b { font-size: 18px; } [data-story] .ways code { font-size: 14px; } [data-story] .ways span { font-size: 14.5px; line-height: 1.3; } [data-story] .ways button { border-top-width: 2px; }
+    [data-story] .choice { margin-top: 12px; } [data-story] .goes { font-size: 16.5px; line-height: 1.35; margin-top: 8px; min-height: 66px; } [data-story] .keys { font-size: 15px; line-height: 1.35; margin-top: 6px; }
+    [data-story] .people .where { grid-area: 1 / 2; gap: 0 10px; font-size: 14px; } [data-story] .people .where a { padding: 10px 4px; margin: -10px -4px; } [data-story] .people h3 { font-size: 20px; } [data-story] .people p { font-size: 14.5px; line-height: 1.3; } [data-story] .join { font-size: 15px; line-height: 1.35; }
+    [data-story] .begin .lead { font-size: 16px; } [data-story] .begin .install { margin-top: 10px; } [data-story] .begin .cmds { padding: 9px 0; gap: 4px; } [data-story] .begin .os { margin-bottom: 6px; } [data-story] .begin .os label { padding: 5px 0; }
+  }
+  /* a low phone. --lead: the first words need more room here, so the story begins that much later */
+  @media (max-width: 600px) and (max-height: 720px) {
+    [data-story] { --pic: calc(37svh - var(--top)); } [data-story] .hero { --lead: 180px; } [data-story] .step[data-n="4"] .note, [data-story] .job [data-spare] { display: none; }
+    [data-story] .calls { gap: 4px; } [data-story] .call { height: 57px; padding-block: 3px; } [data-story] .answer { min-height: 92px; padding: 6px 0 8px; } [data-story] main .summit .set { padding-top: calc(var(--top) + 14px); } [data-story] .begin { padding-top: 6px; } [data-story] .begin .lead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+    [data-story] .ways span { display: none; }
+    /* in the fifth stop the failed line, the repair and "7 passed" stand there together */ [data-story] main .agent .set { --stone: 12px; } [data-story] .laid { height: 10px; } [data-story] .sheet { margin-top: 10px; } [data-story] .step[data-n="4"] { --room: calc(100svh - var(--top) - var(--foot) - var(--pic) - 124px - var(--n) * 12px); }
+    /* the whole session has to fit between the menu and the lower edge */ [data-story] .term { align-self: end; } [data-story] .term .plan, [data-story] .term .plan + .you { display: none; }
+    [data-story] .names { font-size: 18.5px; line-height: 31px; gap: 0 14px; } [data-story] .models .lead { font-size: 15px; line-height: 1.38; } [data-story] .choice { margin-top: 8px; } [data-story] .goes { font-size: 16px; } [data-story] .keys { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  }
+  @media (max-width: 380px) { [data-story] .call { padding-inline: 8px; } [data-story] .call b { font-size: 15px; } [data-story] .people .where { gap: 0 6px; font-size: 13px; } }
+}
+
+/* painted once while the page loads, too faint to be seen: see parts/Rehearsal.tsx */
+@media screen {
+  .rehearsal { position: fixed; z-index: 30; left: 0; bottom: 0; width: min(380px, 100%); height: 200px; overflow: hidden; opacity: .004; pointer-events: none; contain: strict; font-size: 40px; }
+  .rehearsal canvas { position: absolute; left: 60px; top: 60px; width: 40px; height: 40px; image-rendering: pixelated; } .rehearsal .dim { opacity: .5; } [data-rehearse] .menu:not([data-on]) { opacity: .004; transform: translateY(-3.4px); transition: none; }
+}
