@@ -15,6 +15,6 @@ export const SOURCES: Source[] = [
   { name: "Ollama or llama.cpp", flame: "#ff8a3c", local: true, goes: HERE, how: "No key, no account. Cairn finds whichever is running." },
 ];
 /** the two groups of the page, and the three the light stops at by itself: one with a key, one with a sign-in, one on your own machine */
-export const GROUPS = [{ head: "Goes to the provider", of: SOURCES.flatMap((s, i) => (s.local ? [] : [i])) }, { head: "Stays on your machine", of: SOURCES.flatMap((s, i) => (s.local ? [i] : [])) }] as const;
+export const GROUPS = [{ head: "Online: your code goes to the provider you pick", of: SOURCES.flatMap((s, i) => (s.local ? [] : [i])) }, { head: "Local: your code stays on your machine", of: SOURCES.flatMap((s, i) => (s.local ? [i] : [])) }] as const;
 export const SHOWN = [0, 1, SOURCES.findIndex((s) => s.local)] as const;
 export const KEYS = "Keys you enter in Cairn are saved in your system keychain, not in a plain text file.";

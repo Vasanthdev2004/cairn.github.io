@@ -5,7 +5,7 @@
   "scripts": {
     "dev": "vite",
     "check": "tsrs -p .",
-    "build": "vite build && node publish.mjs"
+    "build": "vite build && bun publish.mjs"
   },
   "dependencies": {
     "react": "^19.3.1",
@@ -13,8 +13,8 @@
     "@phosphor-icons/react": "^2.1.10"
   },
   "devDependencies": {
-    "vite": "^7.3.8",
-    "@vitejs/plugin-react": "^5.2.0",
+    "vite": "^8.4.6",
+    "@vitejs/plugin-react": "^6.4.0",
     "tailwindcss": "^4.3.5",
     "@tailwindcss/vite": "^4.3.5",
     "tsrs": "^7.1.0",

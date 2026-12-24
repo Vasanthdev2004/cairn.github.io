@@ -1,5 +1,6 @@
 /* One job from first words to checked result. The project and the bug are a sample. The tools, the plan mode, the checks and
-   the way a turn ends are Cairn 0.5.0. The code is real: node-postgres sends undefined as NULL, and nothing in SQL is greater than NULL. */
+   the way a turn ends are Cairn 0.5.0. The code is real TypeScript and does what the job says:
+   two orders of the same second compare as 0, so the next page takes them for seen. As text, "10" sorts before "9". */
 export type Line =
   | { kind: "say"; text: string }
   | { kind: "you"; text: string; chip?: string }
@@ -35,26 +36,23 @@ export const JOB: Stop[] = [
     past: { tool: "read_file", on: "src/export/orders.ts" },
     lines: [
       { kind: "tool", tool: "read_file", on: "src/export/orders.ts" },
-      { kind: "code", at: 14, text: "select * from orders" },
-      { kind: "code", at: 15, text: "where $1::timestamptz is null" },
-      { kind: "code", at: 16, text: "   or created_at > $1", mark: "look" },
-      { kind: "code", at: 17, text: "order by created_at limit 500" },
-      { kind: "code", at: 18, text: "[last?.created_at]" },
-      { kind: "say", text: "Line 16 skips every order with the same created_at as the last one on the page." },
+      { kind: "code", at: 14, text: "const byTime = (a: Order, b: Order) =>" },
+      { kind: "code", at: 15, text: "  a.placedAt - b.placedAt;", mark: "look" },
+      { kind: "code", at: 16, text: "" },
+      { kind: "code", at: 17, text: "const isNew = (o: Order, end?: Order) =>" },
+      { kind: "code", at: 18, text: "  !end || byTime(o, end) > 0;" },
+      { kind: "say", text: "Line 15 calls orders from the same second equal, so the next page skips them." },
     ],
   },
   {
     name: "Edit", title: "It makes a small change.", note: "Several edits in one go land together or not at all. Every write is checked after it lands.",
     past: { tool: "edit_file", on: "2 files" },
     lines: [
-      { kind: "tool", tool: "edit_file", on: "src/export/orders.ts", count: "+3 -4" },
-      { kind: "code", text: "where $1::timestamptz is null", mark: "cut" },
-      { kind: "code", text: "   or created_at > $1", mark: "cut" },
-      { kind: "code", text: "order by created_at limit 500", mark: "cut" },
-      { kind: "code", text: "[last?.created_at]", mark: "cut" },
-      { kind: "code", text: "where (created_at, id) > ($1, $2)", mark: "add" },
-      { kind: "code", text: "order by created_at, id limit 500", mark: "add" },
-      { kind: "code", text: "[last?.created_at, last?.id]", mark: "add" },
+      { kind: "tool", tool: "edit_file", on: "src/export/orders.ts", count: "+2 -1" },
+      { kind: "code", text: "const byTime = (a: Order, b: Order) =>" },
+      { kind: "code", text: "  a.placedAt - b.placedAt;", mark: "cut" },
+      { kind: "code", text: "  a.placedAt - b.placedAt ||", mark: "add" },
+      { kind: "code", text: "  a.id.localeCompare(b.id);", mark: "add" },
       { kind: "tool", tool: "edit_file", on: "test/export.test.ts", count: "+11" },
     ],
   },
@@ -63,13 +61,12 @@ export const JOB: Stop[] = [
     past: { tool: "shell", on: "npm test, 7 passed" },
     lines: [
       { kind: "tool", tool: "shell", on: "npm test -- export" },
-      { kind: "test", ok: true, text: "keeps orders with the same created_at", spare: true },
-      { kind: "test", ok: false, text: "starts with the first order: expected 3, got 0" },
-      { kind: "say", text: "The first page has no last order yet." },
-      { kind: "tool", tool: "edit_file", on: "src/export/orders.ts", count: "+2 -1" },
-      { kind: "code", text: "where (created_at, id) > ($1, $2)", mark: "cut" },
-      { kind: "code", text: "where $1::timestamptz is null", mark: "add" },
-      { kind: "code", text: "   or (created_at, id) > ($1, $2)", mark: "add" },
+      { kind: "test", ok: true, text: "keeps orders from the same second", spare: true },
+      { kind: "test", ok: false, text: "lists order 9 before order 10" },
+      { kind: "say", text: "The ids are text, and as text 10 sorts before 9." },
+      { kind: "tool", tool: "edit_file", on: "src/export/orders.ts", count: "+1 -1" },
+      { kind: "code", text: "  a.id.localeCompare(b.id);", mark: "cut" },
+      { kind: "code", text: "  Number(a.id) - Number(b.id);", mark: "add" },
       { kind: "tool", tool: "shell", on: "npm test -- export" },
       { kind: "test", ok: true, text: "7 passed" },
     ],
@@ -80,7 +77,7 @@ export const JOB: Stop[] = [
     lines: [
       { kind: "end", verb: "Stacked", took: "4m 12s" },
       { kind: "say", text: "The export pages by time and id now, so orders placed in the same second stay in. Two files changed, one test added, 7 pass." },
-      { kind: "hint", text: "Add an index on created_at and id", key: "Tab" },
+      { kind: "hint", text: "Add a test for an empty export", key: "Tab" },
     ],
   },
 ];

@@ -7,11 +7,12 @@
 .calls { display: grid; gap: 10px; align-content: start; }
 .call { display: block; width: calc(100% - 2 * var(--px)); min-height: 66px; padding: 9px 18px; line-height: 1.3; }
 .call b { display: block; font-weight: 600; font-size: 18px; } .call span { color: var(--soft); font-size: 15px; } .call em { display: block; font-style: normal; font-size: 16px; line-height: 1.4; margin: 4px 0; }
-/* the one that is chosen is told by the bar and the gold words; the hand only lifts the stone a little */ .call:hover::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: #8f8dff1f; box-shadow: inset 0 var(--px) 0 #a9a7ff59; }
+/* the one that is chosen is told by its warm tint and the gold words; the hand only lifts the stone a little */ .call:hover::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: #8f8dff1f; box-shadow: inset 0 var(--px) 0 #a9a7ff59; }
 .answer { display: none; text-align: center; font-size: 19px; line-height: 1.4; } .answer strong { display: block; font-size: 40px; line-height: 1.15; font-weight: 550; letter-spacing: -.025em; } .answer span { color: #dcdcf6; }
 .terms { display: contents; }
-.rules code { color: var(--ink); font-weight: 500; } .rules a { text-decoration: underline; text-underline-offset: 4px; text-decoration-color: var(--dim); white-space: nowrap; } .rules a:hover { text-decoration-color: var(--fire); }
+.rules code { color: var(--ink); font-weight: 500; } :is(.auto, .rules) a { text-decoration: underline; text-underline-offset: 4px; text-decoration-color: var(--dim); white-space: nowrap; } :is(.auto, .rules) a:hover { text-decoration-color: var(--fire); }
 :is(.auto, .rules) { margin-top: 28px; padding: 18px 22px 20px; align-self: start; } :is(.auto, .rules) h3 { font-size: 20px; font-weight: 600; } :is(.auto, .rules) p { margin-top: 4px; font-size: 17px; line-height: 1.45; color: #e2e2f8; }
+.auto .known { margin-top: 10px; font-size: 15px; line-height: 1.4; color: var(--soft); }
 @media (max-width: 600px) {
   .control .set { grid-template-columns: minmax(0, 1fr); padding-top: 80px; padding-bottom: 40px; } .control .figure { height: 250px; margin: 8px 0 16px; } .calls + .calls { margin-top: 10px; }
   .control h2 { font-size: calc((100vw - 2 * var(--m)) / 6.7); } .control .head p { font-size: 16px; margin-top: 14px; } :is(.auto, .rules) { margin-top: 18px; padding: 14px 16px 16px; } :is(.auto, .rules) p { font-size: 16px; }

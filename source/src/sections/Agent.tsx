@@ -19,7 +19,7 @@ function Row({ line }: { line: Line }) {
     case "say": return <p className="row says"><W t={line.text} /></p>;
     case "tool": return <p className="row tool"><b className="w">{line.tool}</b> <W t={line.on} />{line.count && <em className="w">{line.count}</em>}</p>;
     case "step": return <p className="row plan"><i className="w">{line.n}</i><span><W t={line.text} /></span></p>;
-    case "code": return <p className="row code" data-mark={line.mark}><i className="w" aria-hidden={!line.mark}>{line.at ?? (line.mark === "add" ? "+" : "-")}</i><code><W t={line.text} /></code></p>;
+    case "code": return <p className="row code" data-mark={line.mark}><i className="w" aria-hidden={!line.mark}>{line.at ?? (line.mark === "add" ? "+" : line.mark === "cut" ? "-" : "")}</i><code><W t={line.text} /></code></p>;
     case "test": return <p className="row test" data-ok={line.ok} data-spare={line.spare}><i className="w">{line.ok ? "pass" : "fail"}</i><span><W t={line.text} /></span></p>;
     case "hint": return <p className="row hinted"><span className="w" aria-hidden="true">&gt; </span><W t={line.text} /> <kbd className="w">{line.key}</kbd></p>;
     case "end": return <p className="row verb"><Mark className="tiny w" /><b className="w">{line.verb}</b><span className="w">Worked for {line.took}</span></p>;

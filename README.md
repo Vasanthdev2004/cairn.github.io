@@ -15,9 +15,10 @@ The page is one night's walk. A small stone robot with a lantern leads from the 
 
 ```sh
 cd source
-npm install
-npm run dev      # a local preview
-npm run build    # writes index.html and assets/page at the root of the repository
+bun install
+bun run dev      # a local preview
+bun run check    # types, with tsrs
+bun run build    # writes index.html and assets/page at the root of the repository
 ```
 
 Commit the source together with the built files.

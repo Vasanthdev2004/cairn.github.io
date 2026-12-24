@@ -17,6 +17,9 @@ export const CALLS: Call[] = [
   { what: "Change Cairn’s settings", where: "when the agent tries it", result: "shut", why: "The sandbox stops an agent from editing Cairn’s own settings." },
 ];
 
+/** from the changelog of 0.5.0, which promises the fix for 0.5.1. Take it out when VERSION has it */
+export const KNOWN = "Known issue in 0.5.0: in two cases a call that should ask runs without asking. Until it is fixed, take care with projects you don’t trust.";
+
 export const RULES = [
   { word: "auto_allow", says: "runs" },
   { word: "ask", says: "stops for you" },

@@ -64,7 +64,7 @@
   [data-story] .control .head { grid-area: 1 / 1 / 2 / -1; align-self: start; z-index: 1; padding-top: 2svh; } [data-story] .control h2 { font-size: min(8.4vw, 17svh); } [data-story] .control .head p { margin-top: 2.4svh; }
   [data-story] .control .figure { grid-area: 1 / 2; height: auto; margin: 0; }
   [data-story] .calls { grid-area: 1 / 1; align-content: center; } [data-story] .calls + .calls { grid-area: 1 / 3; }
-  [data-story] .call em { display: none; } [data-story] .call[data-now]::before { content: ""; position: absolute; left: 0; top: 12px; bottom: 12px; width: var(--px); background: var(--fire); } [data-story] .call[data-now] b { color: var(--fire); }
+  [data-story] .call em { display: none; } [data-story] .call[data-now]::before { content: ""; position: absolute; inset: 0; pointer-events: none; background: #ffb54733; } [data-story] .call[data-now] b { color: var(--fire); }
   [data-story] .answer { grid-area: 2 / 1 / 3 / -1; display: grid; padding-top: 14px; min-height: 100px; } [data-story] .answer p { grid-area: 1 / 1; opacity: 0; pointer-events: none; } [data-story] .answer p[data-now] { opacity: 1; pointer-events: auto; }
   [data-story] .auto { grid-area: 1 / 1; align-self: center; margin-block: 0; } [data-story] .rules { grid-area: 1 / 3; align-self: center; margin-block: 0; }
 
@@ -74,7 +74,7 @@
   /* 5. the fire */
   [data-story] .models .set { align-items: stretch; min-height: 0; } [data-story] .models .figure { margin: calc(var(--top) * -1) 0 calc(var(--foot) * -1) calc(var(--m) * -1); }
   [data-story] .models .side { display: flex; flex-direction: column; justify-content: center; min-height: 0; } [data-story] .models h2 { font-size: min(8vw, 13svh); } [data-story] .models .lead { margin-top: min(22px, 2.2svh); } [data-story] .choice { margin-top: min(30px, 3svh); }
-  [data-story] .goes { display: grid; grid-template-columns: minmax(0, 1fr); margin-top: min(26px, 2.6svh); min-height: 60px; font-size: 20px; } [data-story] .goes p { grid-area: 1 / 1; opacity: 0; pointer-events: none; } [data-story] .goes p[data-now] { opacity: 1; } [data-story] .goes .of { position: absolute; clip-path: inset(50%); } [data-story] .goes strong { display: block; font-weight: 600; }
+  [data-story] .goes { display: grid; grid-template-columns: minmax(0, 1fr); margin-top: min(18px, 1.8svh); min-height: 60px; font-size: 19px; } [data-story] .goes p { grid-area: 1 / 1; align-self: start; padding: 10px 16px 11px; background: #0b0a2699; opacity: 0; pointer-events: none; } [data-story] .goes p[data-now] { opacity: 1; } [data-story] .goes .of { display: inline; color: var(--flame); } [data-story] .goes strong + span { display: block; }
   [data-story] .keys { margin-top: 12px; } [data-story] .keys[data-off] { visibility: hidden; }
 
   /* 6. the camp. In the dark first, then under the five faces, each name under its own */
@@ -91,10 +91,11 @@
     [data-story] .job { padding: 14px 20px 14px; } [data-story] .job h3 { font-size: 21px; } [data-story] .job .note, [data-story] .job .lines { font-size: 15px; } [data-story] .job .lines { margin-top: 10px; } [data-story] .term { padding-block: 14px; } [data-story] .term .lines { font-size: 15px; line-height: 1.38; }
     [data-story] .call { min-height: 58px; padding-block: 7px; } [data-story] .call b { font-size: 17px; } [data-story] .answer strong { font-size: 32px; } [data-story] .answer { min-height: 82px; padding-top: 8px; } [data-story] :is(.auto, .rules) p { font-size: 16px; }
     [data-story] .ways b { font-size: 20px; } [data-story] .ways button { padding-top: 10px; } [data-story] .ways code { margin-top: 3px; } [data-story] .ways span { margin-top: 5px; font-size: 15px; }
-    [data-story] .names { font-size: 27px; } [data-story] .goes { font-size: 18px; min-height: 54px; } [data-story] .keys { margin-top: 8px; font-size: 16px; }
+    [data-story] .names { font-size: 20px; } [data-story] .goes { font-size: 18px; min-height: 54px; } [data-story] .keys { margin-top: 8px; font-size: 16px; }
     [data-story] .people p { font-size: 15px; line-height: 1.35; } [data-story] .join { margin-top: 8px; font-size: 16px; }
   }
-  @media (max-height: 620px) and (min-width: 901px) { [data-story] .models h2 { font-size: 52px; } [data-story] .names { font-size: 23px; } [data-story] .models .lead { font-size: 17px; } }
+  @media (max-height: 760px) and (min-width: 901px) { [data-story] .models h2 { font-size: min(6vw, 9svh); } [data-story] .models .set { padding-top: calc(var(--top) + 8px); } [data-story] .choice { margin-top: 12px; } [data-story] .sources { gap: 8px; } [data-story] .names { font-size: 19px; } }
+  @media (max-height: 620px) and (min-width: 901px) { [data-story] .models h2 { font-size: 46px; } [data-story] .names { font-size: 18px; } [data-story] .models .lead { font-size: 17px; } }
   @media (max-width: 1100px) and (min-width: 901px) { [data-story] .agent .set { --sheet: 500px; column-gap: 24px; } [data-story] .control .set { grid-template-columns: 240px minmax(0, 1fr) 240px; column-gap: 24px; } }
 
   /* upright windows: the picture has the upper half, the words stand on the lower edge, one after the other in the same place */
@@ -145,7 +146,7 @@
     [data-story] .ways span { display: none; }
     /* in the fifth stop the failed line, the repair and "7 passed" stand there together */ [data-story] main .agent .set { --stone: 12px; } [data-story] .laid { height: 10px; } [data-story] .sheet { margin-top: 10px; } [data-story] .step[data-n="4"] { --room: calc(100svh - var(--top) - var(--foot) - var(--pic) - 124px - var(--n) * 12px); }
     /* the whole session has to fit between the menu and the lower edge */ [data-story] .term { align-self: end; } [data-story] .term .plan, [data-story] .term .plan + .you { display: none; }
-    [data-story] .names { font-size: 18.5px; line-height: 31px; gap: 0 14px; } [data-story] .models .lead { font-size: 15px; line-height: 1.38; } [data-story] .choice { margin-top: 8px; } [data-story] .goes { font-size: 16px; } [data-story] .keys { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+    [data-story] .names { font-size: 15.5px; gap: 5px; } [data-story] .names span { padding: 3px 8px 4px; } [data-story] .models .lead { font-size: 15px; line-height: 1.38; } [data-story] .choice { margin-top: 8px; } [data-story] .goes { font-size: 16px; } [data-story] .keys { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
   }
   @media (max-width: 380px) { [data-story] .call { padding-inline: 8px; } [data-story] .call b { font-size: 15px; } [data-story] .people .where { gap: 0 6px; font-size: 13px; } }
 }
