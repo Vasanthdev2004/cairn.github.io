@@ -23,6 +23,9 @@ export const SECTIONS = [
   { id: "team", name: "Team" },
 ] as const;
 
+/** who designed the page */
+export const DESIGNER = { name: "Vasanthdev2004", href: "https://github.com/Vasanthdev2004" } as const;
+
 export const FOOT = [
   { name: "Docs", href: LINKS.docs },
   { name: "Commands", href: LINKS.commands },
