@@ -3,9 +3,9 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "dev": "vite",
+    "dev": "bun --bun vite",
     "check": "tsrs -p .",
-    "build": "vite build && bun publish.mjs"
+    "build": "bun --bun vite build && bun publish.mjs"
   },
   "dependencies": {
     "react": "^19.3.1",
