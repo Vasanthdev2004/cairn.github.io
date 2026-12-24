@@ -1,9 +1,10 @@
 import { useEffect, useRef, useState } from "react";
-import { JOB, type Line } from "../data/job";
+import { COLS, SLIM, TERM, WIDE } from "../data/frames";
+import { JOB } from "../data/job";
 import { LEAVE, LINES, STOPS, STORY, WRITE, clamp, reached } from "../data/story";
-import { Mark } from "../parts/Mark";
 import { useStill } from "../parts/motion";
 import { place } from "../parts/Place";
+import { Rows } from "../parts/Screen";
 import { Slab } from "../parts/Slab";
 import { Stage, useStory } from "../parts/stage";
 import { shineAgain, useLight } from "../world/light";
@@ -11,31 +12,16 @@ import { page } from "../world/scroll";
 const Trail = place(() => import("../places/Trail"));
 const LAST = JOB.length - 1;
 
-/** words that are written one after the other */
-const W = ({ t }: { t: string }) => t.split(/(?<=\s)(?=\S)/).map((w, i) => <span className="w" key={i}>{w}</span>);
-function Row({ line }: { line: Line }) {
-  switch (line.kind) {
-    case "you": return <p className="row you"><span className="w" aria-hidden="true">&gt; </span><W t={line.text} />{line.chip && <span className="chip w">{line.chip}</span>}</p>;
-    case "say": return <p className="row says"><W t={line.text} /></p>;
-    case "tool": return <p className="row tool"><b className="w">{line.tool}</b> <W t={line.on} />{line.count && <em className="w">{line.count}</em>}</p>;
-    case "step": return <p className="row plan"><i className="w">{line.n}</i><span><W t={line.text} /></span></p>;
-    case "code": return <p className="row code" data-mark={line.mark}><i className="w" aria-hidden={!line.mark}>{line.at ?? (line.mark === "add" ? "+" : line.mark === "cut" ? "-" : "")}</i><code><W t={line.text} /></code></p>;
-    case "test": return <p className="row test" data-ok={line.ok} data-spare={line.spare}><i className="w">{line.ok ? "pass" : "fail"}</i><span><W t={line.text} /></span></p>;
-    case "hint": return <p className="row hinted"><span className="w" aria-hidden="true">&gt; </span><W t={line.text} /> <kbd className="w">{line.key}</kbd></p>;
-    case "end": return <p className="row verb"><Mark className="tiny w" /><b className="w">{line.verb}</b><span className="w">Worked for {line.took}</span></p>;
-  }
-}
-
+const cols = ([wide, slim]: readonly [number, number]) => ({ "--wide": wide, "--slim": slim }) as React.CSSProperties;
 /** a stop, from the moment at which everything of it is written until he sets off for the next one */
 const over = (n: number) => (n < LAST ? LEAVE[n] : STORY.agent.cues.sheet[2]), written = (n: number) => Math.min(STOPS[n] + LINES[n][LINES[n].length - 1] + WRITE + .02, over(n));
 
-/** the same job once more, whole, as it stands in a terminal: what the tools print, and nothing that Cairn does not have */
-const SESSION = JOB.flatMap((s) => s.lines.filter((l) => l.kind !== "code")).map((l) => (l.kind === "you" ? { ...l, chip: undefined } : l));
+/** the end of the same session, as it stands in the window */
 function Terminal() {
   return (
     <Slab className="term" seed={29} data-cue="term" aria-hidden="true">
-      <div className="top"><p><span>$ </span>cairn</p><small>Sample session</small></div>
-      <div className="lines">{SESSION.map((l, k) => <Row key={k} line={l} />)}</div>
+      <div className="top"><p>Cairn 0.5.0</p><small>Sample session</small></div>
+      <div className="screen" style={cols(COLS.term)}><Rows rows={TERM.wide} className="wide" /><Rows rows={TERM.slim} className="slim" /></div>
     </Slab>
   );
 }
@@ -44,16 +30,17 @@ function Terminal() {
 function writer(sheet: HTMLElement) {
   const steps = [...sheet.querySelectorAll<HTMLElement>(".step")].map((step, n) => {
     const rows = [...step.querySelectorAll<HTMLElement>(".row")], words: { el: Element; at: number }[] = [], view = step.querySelector<HTMLElement>(".lines")!, roll = step.querySelector<HTMLElement>(".roll")!;
-    rows.forEach((r, k) => { const from = STOPS[n] + LINES[n][k], next = LINES[n][k + 1], time = Math.min(WRITE, next === undefined ? WRITE : next - LINES[n][k]), all = [...r.querySelectorAll(".w")]; all.forEach((el, i) => words.push({ el, at: from + (i / all.length) * time })); });
+    rows.forEach((r, k) => { const from = STOPS[n] + LINES[n][k], next = LINES[n][k + 1], time = Math.min(WRITE, next === undefined ? WRITE : next - LINES[n][k]), each = [...r.children].map((v) => [...v.querySelectorAll(".w")]); each.forEach((all) => all.forEach((el, i) => words.push({ el, at: from + (i / all.length) * time }))); });
+    words.sort((p, q) => p.at - q.at);
     return { step, rows, words, view, roll, done: 0, line: -1, shift: [] as number[], moved: 0 };
   });
-  const measure = () => { for (const s of steps) { const high = s.view.clientHeight; s.shift = s.rows.map((r) => Math.max(0, r.offsetTop + r.offsetHeight - high)); s.line = -2; } };
+  const measure = () => { for (const s of steps) { const high = s.view.clientHeight, first = [...s.roll.querySelectorAll<HTMLElement>(".line-of")].find((l) => l.offsetHeight), one = first ? parseFloat(getComputedStyle(first).height) : 1; s.shift = s.rows.map((r) => { const over = r.offsetTop + r.offsetHeight - high; /* whole lines only: none is cut in half */ return over > 1 ? Math.ceil(over / one) * one : 0; }); s.line = -2; } };
   measure();
   return { measure, write(w: number, now: number) {
     steps.forEach((s, n) => {
       if (n !== now && s.done === (n < now ? s.words.length : 0)) return; let k = s.done; const N = s.words.length;
       while (k < N && w >= s.words[k].at) { s.words[k].el.classList.add("on"); k++; } while (k > 0 && w < s.words[k - 1].at) { k--; s.words[k].el.classList.remove("on"); }
-      /* the last words still glow */ if (k !== s.done) { for (let i = Math.max(0, Math.min(k, s.done) - 4); i < Math.min(N, Math.max(k, s.done) + 1); i++) s.words[i].el.classList.toggle("hot", i >= k - 3 && i < k && k < N); s.done = k; }
+      /* the last words still glow */ if (k !== s.done) { for (let i = Math.max(0, Math.min(k, s.done) - 8); i < Math.min(N, Math.max(k, s.done) + 1); i++) s.words[i].el.classList.toggle("hot", i >= k - 6 && i < k && k < N); s.done = k; }
       const line = reached(LINES[n], w - STOPS[n]); if (line !== s.line) { s.line = line; s.rows.forEach((r, i) => r.toggleAttribute("data-on", i <= line)); const to = Math.round(s.shift[Math.max(0, line)] ?? 0); if (to !== s.moved) { s.moved = to; s.roll.style.transform = to ? `translateY(${-to}px)` : ""; } }
     });
   } };
@@ -92,13 +79,13 @@ export function Agent() {
             <li key={s.name} className="step" data-n={n} data-find="" style={{ "--n": n } as React.CSSProperties}>
               <Slab seed={21 + n} stone={n === LAST ? "warm" : "slate"} className="job">
                 <h3>{s.title}</h3><p className="note">{s.note}</p>
-                <div className="lines"><div className="roll">{s.lines.map((l, k) => <Row key={k} line={l} />)}</div></div>
+                <div className="lines screen" style={cols(COLS.step)}><div className="roll">{WIDE[n].map((rows, k) => <div className="row" key={k}><Rows rows={rows} className="wide" /><Rows rows={SLIM[n][k]} className="slim" /></div>)}</div></div>
               </Slab>
             </li>
           ))}
         </ol>
         {/* what is done lies under it, stone on stone */}
-        <div className="pile" aria-hidden="true">{JOB.slice(0, LAST).map((s, n) => <Slab key={s.name} className="laid" data-n={n} stone="clay" seed={60 + n} onClick={() => go(n)}><b>{s.past.tool}</b><span>{s.past.on}</span><small>{s.name}</small></Slab>)}</div>
+        <div className="pile" aria-hidden="true">{JOB.slice(0, LAST).map((s, n) => <Slab key={s.name} className="laid" data-n={n} stone="clay" seed={60 + n} onClick={() => go(n)}><span>{s.past}</span><small>{s.name}</small></Slab>)}</div>
       </div>
       <div className="course" data-cue="sheet" data-keep>
         <ol className="stops" aria-label="Stops of the job" ref={stops} onKeyDown={keys}>

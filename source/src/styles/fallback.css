@@ -10,7 +10,7 @@
 /* on paper: the words, in ink. The hidden states come out too. "theme" is the first layer, so its important rules win */
 @layer theme { @media print { [hidden] { display: block !important; } .cmd[hidden] { display: flex !important; } } }
 @media print {
-  *, .summit { color: #000 !important; } html, body, main > section, .stage, .ground, .slab, .lines p, .chip, kbd { background: none !important; } html { color-scheme: light; }
+  *, .summit { color: #000 !important; } html, body, main > section, .stage, .ground, .slab, .rows .w, .said { background: none !important; } html { color-scheme: light; }
   .skip, .menu, .iris, .ring, .stage [data-stage], .slab > canvas, .figure, .zone, .course, .pile, .term, .work, .os, button:not(.call, .ways button) { display: none !important; }
   .tall, .stage, .set { position: static !important; } .set, .ground { display: block !important; height: auto !important; min-height: 0 !important; padding-block: 24px !important; } [hidden] { content-visibility: visible !important; }
   .hero { display: flex; flex-direction: column; padding: 0 !important; } .hero .tall { order: 2; } .origin .vow { font-size: 24px !important; } main h2, h1 { font-size: 34px !important; } .sheet { margin-top: 16px; } .steps { display: block; } .step, .call, .goes p, .people li, .dark { break-inside: avoid; margin-top: 14px; }

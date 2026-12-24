@@ -17,18 +17,20 @@ const clamp = (v: number) => Math.min(1, Math.max(0, v)), mix = (a: number, b: n
 /** a heavy thing: it hardly wants to start, and stops with a small roll back */
 const heavy = (t: number) => { const u = clamp(t); return u < .86 ? 1.035 * Math.pow(u / .86, 2.1) * (2.1 - 1.1 * (u / .86)) : 1.035 - .035 * ease((u - .86) / .14); };
 export const mixed = (a: Moment, b: Moment, t: number): Moment => t <= 0 ? a : t >= 1 ? b : (Object.fromEntries((Object.keys(a) as (keyof Moment)[]).map((k) => [k, a[k] + (b[k] - a[k]) * t])) as Moment);
-export const HALF = .475, LONG = STORY.control.long;
+export const HALF = .475, /** how fast the stone gathers way when it closes, and how fast it rolls then: parts of its way, per second */ PULL = 1.6, SHUTS = .95, LONG = STORY.control.long;
 
 /** the calls come a little before their words, and SECONDS of a clip are one window of scrolling. From one answer to the next the gate turns straight from the old picture to the new one, within TURN windows: it never closes in between */
-const EARLY = .05, SECONDS = 9.5, TURN = .15, /** where he waits in the cleft while the headline stands there */ WAIT = [.39, .435] as const;
+const EARLY = .05, SECONDS = 9.5, TURN = .15, /** the stone starts to close so many windows before a refused call comes */ LEAD = .14, /** where he waits in the cleft while the headline stands there */ WAIT = [.39, .435] as const;
 const COME = KNOCKS.map((k) => ({ at: k.at - EARLY, result: CALLS[k.call].result }));
 /** the whole way, 0 to 1 */
 export function story(p: number): Moment {
   const w = p * LONG, k = COME.reduce((n, c, i) => (w >= c.at ? i : n), -1); let m = { ...CLOSED };
   if (k >= 0) {
     const c = COME[k]; m = clip(c.result, (w - c.at) * SECONDS);
-    if (k) { const old = ending(COME[k - 1].result), t = ease(part(w, c.at, c.at + (c.result === "shut" ? .06 : TURN))), end = ending(c.result); m.roll = mix(old.roll, end.roll, t); for (const n of ["left", "right", "pulse"] as const) m[n] = mix(old[n], m[n], t); }
+    if (k) { const old = ending(COME[k - 1].result), t = ease(part(w, c.at, c.at + TURN)), end = ending(c.result); m.roll = mix(old.roll, end.roll, t); for (const n of ["left", "right", "pulse"] as const) m[n] = mix(old[n], m[n], t); }
   }
+  /* a call that is refused finds the stone closed: it rolls back while that call is still on its way */
+  const next = COME[k + 1]; if (next?.result === "shut") { const t = ease(part(w, next.at - LEAD, next.at)); m.roll *= 1 - t; m.light *= 1 - t; } else if (k >= 0 && COME[k].result === "shut") m.roll = 0;
   /* every answer keeps its picture until its words have gone */ m = mixed(m, CLOSED, ease(part(w, STORY.control.cues.answer[2], STORY.control.cues.answer[3] + .14)));
   m.walk = w < COMES[1] ? WAIT[0] * Math.sin(between(w, COMES) * Math.PI / 2) : w < GOES[0] ? mix(...WAIT, part(w, COMES[1], GOES[0])) : mix(WAIT[1], 1, ease(between(w, GOES)));
   m.come = comes("control", w); m.hour = 1.4 + .6 * ease(part(w, .1, 1)); m.snow = (.3 + .6 * ease(between(w, SNOW))) * m.come;
@@ -41,9 +43,13 @@ export function story(p: number): Moment {
 
 /** how long the picture of a picked call runs, in seconds. After that it stands */
 export const TIME: Record<Result, number> = { open: 2.3, ask: 2, shut: 3.4 };
+/** how long the stone needs to close from here, in seconds */
+export const closing = (roll: number) => { const run = SHUTS / PULL, first = SHUTS * run / 2; return roll < first ? Math.sqrt(2 * Math.max(0, roll) / PULL) : run + (roll - first) / SHUTS; };
+/** when the light of a picked call reaches the stone */
+export const HIT = .56;
 /** a picked call, t seconds ago. The gate is taken as closed at t = 0: whoever plays it leads over from where it was */
 export function clip(r: Result, t: number): Moment {
-  const m: Moment = { ...CLOSED }, hit = .56; m.light = ease(part(t, 0, .12)); m.call = ease(part(t, .05, hit));
+  const m: Moment = { ...CLOSED }, hit = HIT; m.light = ease(part(t, 0, .12)); m.call = ease(part(t, .05, hit));
   if (r === "open") { m.count = 8.99 * part(t, hit, hit + .18) - .01; m.mark = ease(part(t, hit, hit + .08)) * (1 - .85 * ease(part(t, 1, 2))); m.roll = heavy(part(t, hit + .10, 2.05)); m.call += late(part(t, 1.15, 1.9)); m.light *= 1 - ease(part(t, 1.7, 1.95)); m.left = m.right = .9 + .35 * ease(part(t, hit, 1.1)); }
   else if (r === "ask") { m.count = 4.99 * part(t, hit, hit + .2) - .01; m.mark = ease(part(t, hit, hit + .08)); m.roll = heavy(part(t, hit + .1, 1.45)) * HALF; m.wait = ease(part(t, .9, 1.5)); m.pulse = ease(part(t, 1.1, 1.6)); m.right = .9 - .82 * ease(part(t, .8, 1.3)); m.turn = part(t, 1.55, 1.62); }
   /* shut: the light goes out, frost runs over the gate, and it stays like that */

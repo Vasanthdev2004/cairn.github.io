@@ -1,10 +1,11 @@
 import { useEffect, useRef, useState } from "react";
 import { TASKS, VERB, own, type Task } from "../data/session";
+import { Braille } from "../parts/Screen";
 import { Mark } from "../parts/Mark";
 import { Slab } from "../parts/Slab";
 import { PLACES, type Lantern } from "../places/Lantern/world";
 
-const STONES = ["#a8553c", "#d97757", "#e39a78"], POSE = { read_file: "read", edit_file: "dig", shell: "stand" } as const;
+const FIELD = { read_file: "file_path=", edit_file: "file_path=", shell: "command=" } as const, POSE = { read_file: "read", edit_file: "dig", shell: "stand" } as const;
 /** the button that interrupts comes under the finger that has just started the job: a second quick press is not meant for it */
 const TWICE = 600;
 /** place 0 is the cairn that already stands behind him. New ones go up the path, and then it starts again */
@@ -12,7 +13,7 @@ const spot = (n: number) => 1 + (n % (PLACES - 1));
 
 /** Give it work, and see how a turn goes: three real tools, one stone for each, and the top stone when it is done. */
 export function Session({ world, still, onBuilt, onBegin }: { world: React.RefObject<Lantern | null>; still: boolean; onBuilt: (n: number) => void; onBegin: () => void }) {
-  const [task, setTask] = useState<Task | null>(null), [done, setDone] = useState(0), [cairns, setCairns] = useState(0), [text, setText] = useState(""), [used, setUsed] = useState<string[]>([]);
+  const [task, setTask] = useState<Task | null>(null), [done, setDone] = useState(0), [cairns, setCairns] = useState(0), [text, setText] = useState(""), [used, setUsed] = useState<string[]>([]), [foot, setFoot] = useState("");
   const timers = useRef<number[]>([]), box = useRef<HTMLDivElement>(null), end = task && done === 4, place = useRef(0), lit = ((cairns - 1) % (PLACES - 1)) + 1, since = useRef(0), typed = useRef(""), keyed = useRef(false);
   const later = (ms: number, f: () => void) => timers.current.push(window.setTimeout(f, ms)), quiet = () => { timers.current.forEach(clearTimeout); timers.current = []; };
   useEffect(() => quiet, []); useEffect(() => onBuilt(Math.min(cairns, PLACES - 1)), [cairns, onBuilt]);
@@ -25,7 +26,7 @@ export function Session({ world, still, onBuilt, onBegin }: { world: React.RefOb
     setTask(t); setDone(0); setText(""); w?.setPose(POSE[t.steps[0].tool], "busy"); const beat = still ? 700 : 1350;
     t.steps.forEach((_, i) => later(beat * (i + 1), () => { setDone(i + 1); w?.place(k, i); const n = t.steps[i + 1]; later(still ? 0 : 170, () => w?.setPose(n ? POSE[n.tool] : "stand", "busy")); }));
     later(beat * 3 + 620, () => w?.place(k, 3));
-    later(beat * 3 + (still ? 640 : 980), () => { setDone(4); w?.setPose("stand", "glad"); place.current++; setCairns((n) => n + 1); setUsed((u) => [...u, t.ask]); typed.current = ""; focus("[data-next]"); });
+    later(beat * 3 + (still ? 640 : 980), () => { setFoot(`${VERB} for ${t.took ?? Math.max(1, Math.round((performance.now() - since.current) / 1000))}s · done ${new Date().toLocaleTimeString("en-US", { hour: "numeric", minute: "2-digit" })}`); setDone(4); w?.setPose("stand", "glad"); place.current++; setCairns((n) => n + 1); setUsed((u) => [...u, t.ask]); typed.current = ""; focus("[data-next]"); });
     focus("[data-stop]");
   };
   const stop = () => { quiet(); world.current?.clear(spot(place.current)); world.current?.setPose("stand", "calm"); setTask(null); setDone(0); /* his own words are not lost */ setText(typed.current); focus(typed.current ? "input" : "button"); typed.current = ""; };
@@ -47,10 +48,10 @@ export function Session({ world, still, onBuilt, onBegin }: { world: React.RefOb
         </>
       ) : (
         <div className="run">
-          <div className="top"><p className="said"><span aria-hidden="true">&gt; </span>{task.ask}</p><small>Sample session</small></div>
-          <ol>{task.steps.map((s, i) => <li key={s.tool} data-at={done > i ? "done" : done === i ? "now" : "later"}><i style={{ background: STONES[i] }} /><b>{s.tool}</b><span>{s.on}</span></li>)}</ol>
+          <div className="top"><p className="said t-you">{task.ask}</p><small>Sample session</small></div>
+          <ol>{task.steps.map((s, i) => <li key={s.tool} data-at={done > i ? "done" : done === i ? "now" : "later"}><i className="t-ok">●</i><b>{s.tool} | {FIELD[s.tool]}</b><span className={s.tool === "shell" ? "" : "t-link"}>{s.on}</span>{done > i && s.out && <em>→ {s.out}</em>}</li>)}</ol>
           <div className="foot">
-            {end ? <><p className="verb"><Mark className="tiny" /><b>{VERB}</b>{task.took && <span>Worked for {task.took}</span>}</p><p className="recap">{task.recap}</p><button type="button" className="next" data-next onClick={next}>Give it more work</button></> : <button type="button" className="stop" data-stop onClick={() => { if (performance.now() - since.current > TWICE) stop(); }}><span className="with-keys"><kbd>Esc</kbd> interrupts</span><span className="by-touch">Interrupt</span></button>}
+            {end ? <><p className="recap"><i aria-hidden="true">●</i>{task.recap}</p><p className="verb"><i className="t-ok" aria-hidden="true"><Braille t="⣠⣦⡀" /></i>{foot}</p><button type="button" className="next" data-next onClick={next}>Give it more work</button></> : <button type="button" className="stop" data-stop onClick={() => { if (performance.now() - since.current > TWICE) stop(); }}><span className="with-keys">esc to interrupt</span><span className="by-touch">Interrupt</span></button>}
           </div>
         </div>
       )}

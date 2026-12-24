@@ -43,8 +43,7 @@
   [data-story] .step[data-now] { opacity: 1; pointer-events: auto; transform: none; }
   [data-story] .step[data-past] { transform: translateY(24px); }
   [data-story] .job .lines { overflow: hidden; max-height: var(--room); } [data-story] .roll { transition: transform .24s steps(6); }
-  [data-story] .job .w:not(.on) { color: transparent !important; background: none; } [data-story] .job svg.w:not(.on) { opacity: 0; } [data-story] .w.hot { color: var(--fire); }
-  [data-story] .job .row:not([data-on]) { background: none !important; }
+  [data-story] .job .w:not(.on) { color: transparent !important; background: none; } [data-story] .job .t-link:not(.on) { text-decoration-color: transparent; } [data-story] .w.hot { color: var(--fire); }
   [data-story] .step { --room: calc((100svh - var(--top) - var(--foot) - 100px - var(--title) - 20px - 128px) / var(--z) - var(--n, 0) * var(--stone)); }
   [data-story] .pile { grid-area: 1 / 1; align-self: end; display: flex; flex-direction: column-reverse; } [data-story] .laid { height: calc(var(--stone) - var(--px)); opacity: 0; pointer-events: none; }
   [data-story] .laid[data-past] { opacity: 1; pointer-events: auto; animation: laid .26s steps(5); }
@@ -86,9 +85,11 @@
   /* 7. the summit */
   [data-story] .summit .set { padding-top: calc(var(--top) + 2svh); min-height: 0; } [data-story] .summit h2 { font-size: min(calc((100vw - 2 * var(--m)) / 4.89), 34svh); } [data-story] .begin { padding-top: min(68px, 6svh); } [data-story] .summit .figure { min-height: 0; }
 
+  /* little room: the closing words stay, and the input line comes with the whole session */ @media (max-height: 820px), (max-width: 900px) { [data-story] .step[data-n="5"] .row:last-child { display: none; } }
   @media (max-height: 820px) and (min-width: 901px) {
+    [data-story] .term { align-self: end; width: min(100%, 980px, (100svh - 220px) * 1.9); }
     [data-story] .agent .set { --stone: 15px; } [data-story] .laid { height: 12px; padding: 0; } [data-story] .laid > :not(canvas) { display: none; } [data-story] { --top: 76px; --foot: 24px; }
-    [data-story] .job { padding: 14px 20px 14px; } [data-story] .job h3 { font-size: 21px; } [data-story] .job .note, [data-story] .job .lines { font-size: 15px; } [data-story] .job .lines { margin-top: 10px; } [data-story] .term { padding-block: 14px; } [data-story] .term .lines { font-size: 15px; line-height: 1.38; }
+    [data-story] .job { padding: 14px 20px 14px; } [data-story] .job h3 { font-size: 21px; } [data-story] .job .note { font-size: 15px; } [data-story] .job .lines { margin-top: 10px; } [data-story] .term { padding-block: 14px; }
     [data-story] .call { min-height: 58px; padding-block: 7px; } [data-story] .call b { font-size: 17px; } [data-story] .answer strong { font-size: 32px; } [data-story] .answer { min-height: 82px; padding-top: 8px; } [data-story] :is(.auto, .rules) p { font-size: 16px; }
     [data-story] .ways b { font-size: 20px; } [data-story] .ways button { padding-top: 10px; } [data-story] .ways code { margin-top: 3px; } [data-story] .ways span { margin-top: 5px; font-size: 15px; }
     [data-story] .names { font-size: 20px; } [data-story] .goes { font-size: 18px; min-height: 54px; } [data-story] .keys { margin-top: 8px; font-size: 16px; }
@@ -129,8 +130,8 @@
   @media (max-width: 600px) {
     [data-story] { --top: 58px; --foot: 14px; --pic: calc(46svh - var(--top)); }
     [data-story] .stops { gap: 6px; } .stops button { font-size: 15px; gap: 6px; min-height: 44px; } [data-story] .sheet { margin-top: 14px; }
-    [data-story] .job { padding: 12px 14px 12px; } [data-story] .job h3 { font-size: 19px; } [data-story] .job .note { font-size: 14.5px; line-height: 1.32; margin-top: 3px; } [data-story] .job .lines { margin-top: 8px; font-size: 13.5px; line-height: 1.4; }
-    [data-story] .term { padding: 12px 14px; } [data-story] .term .lines { font-size: 13.5px; line-height: 1.42; } [data-story] .term .says { font-size: 14.5px; line-height: 1.36; margin-block: 6px; }
+    [data-story] .job { padding: 12px 14px 12px; } [data-story] .job h3 { font-size: 19px; } [data-story] .job .note { font-size: 14.5px; line-height: 1.32; margin-top: 3px; } [data-story] .job .lines { margin-top: 8px; }
+    [data-story] .term { padding: 12px 14px; }
     [data-story] .answer { padding: 10px 0 12px; font-size: 16px; line-height: 1.32; min-height: 106px; } [data-story] .answer strong { font-size: 28px; } [data-story] main .control .set { column-gap: 8px; }
     [data-story] .calls { gap: 5px; } [data-story] .call { min-height: 0; height: min(76px, 9.6svh); padding: 5px 10px; } [data-story] .call b { font-size: 15.5px; line-height: 1.15; } [data-story] .call span { display: block; font-size: 13.5px; line-height: 1.2; }
     [data-story] :is(.auto, .rules) { margin-top: 10px; padding: 12px 16px 14px; } [data-story] :is(.auto, .rules) p { font-size: 15.5px; line-height: 1.4; }
@@ -141,11 +142,11 @@
   }
   /* a low phone. --lead: the first words need more room here, so the story begins that much later */
   @media (max-width: 600px) and (max-height: 720px) {
-    [data-story] { --pic: calc(37svh - var(--top)); } [data-story] .hero { --lead: 180px; } [data-story] .step[data-n="4"] .note, [data-story] .job [data-spare] { display: none; }
+    [data-story] { --pic: calc(37svh - var(--top)); } [data-story] .hero { --lead: 180px; } [data-story] .step[data-n="4"] .note { display: none; }
     [data-story] .calls { gap: 4px; } [data-story] .call { height: 57px; padding-block: 3px; } [data-story] .answer { min-height: 92px; padding: 6px 0 8px; } [data-story] main .summit .set { padding-top: calc(var(--top) + 14px); } [data-story] .begin { padding-top: 6px; } [data-story] .begin .lead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
     [data-story] .ways span { display: none; }
     /* in the fifth stop the failed line, the repair and "7 passed" stand there together */ [data-story] main .agent .set { --stone: 12px; } [data-story] .laid { height: 10px; } [data-story] .sheet { margin-top: 10px; } [data-story] .step[data-n="4"] { --room: calc(100svh - var(--top) - var(--foot) - var(--pic) - 124px - var(--n) * 12px); }
-    /* the whole session has to fit between the menu and the lower edge */ [data-story] .term { align-self: end; } [data-story] .term .plan, [data-story] .term .plan + .you { display: none; }
+    /* the whole session has to fit between the menu and the lower edge */ [data-story] .term { align-self: end; }
     [data-story] .names { font-size: 15.5px; gap: 5px; } [data-story] .names span { padding: 3px 8px 4px; } [data-story] .models .lead { font-size: 15px; line-height: 1.38; } [data-story] .choice { margin-top: 8px; } [data-story] .goes { font-size: 16px; } [data-story] .keys { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
   }
   @media (max-width: 380px) { [data-story] .call { padding-inline: 8px; } [data-story] .call b { font-size: 15px; } [data-story] .people .where { gap: 0 6px; font-size: 13px; } }

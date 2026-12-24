@@ -7,7 +7,7 @@ import { INFO, NET, STONE, unpack, type Run } from "./stones";
 import type { Part, Take } from "../../world/warm";
 import type { Result } from "../../data/calls";
 import { STORY, between, type Cue } from "../../data/story";
-import { CLOSED, LONG, TIME, clip, ending, mixed, story, type Moment } from "./story";
+import { CLOSED, HIT, LONG, PULL, SHUTS, TIME, clip, closing, ending, mixed, story, type Moment } from "./story";
 import man from "./robot.json"; import manA from "./robot-a.webp"; import manB from "./robot-b.webp"; import far from "./far.webp";
 
 /* The gate is the one place with an eye that travels, so its maps are not baked: the stones themselves are here, and the graphics chip draws colour, facing and distance anew for every step, on the same grid of whole pixels, one sample for each.
@@ -31,8 +31,8 @@ export class GateWorld extends World {
   /** the column of the gate, the row of the horizon, how far away the stone is when he stands before it */
   eye = { x: 240, row: 232, stand: 20 };
   /** what is drawn now, and what it is made of: the way of the page, and the call that was picked last */
-  now: Moment = { ...CLOSED }; private way = 1; private goal: number | null = null; private pick: { r: Result; t: number; from: Moment } | null = null; private hold_ = 0; /** snow and embers that were let loose fall to the end, whatever is asked next */ private loose = { fall: 1, ember: 1 };
-  private cam = { x: 0, y: -20, z: HIGH }; private him = { x: -.9, y: -6, z: 0, step: 0 }; private speed = 0; private lastRoll = 0; private dust = 0; private side = 1; private thud = 9; private blink = 0; private next = 30; private words: Words[] = []; private told_ = false; private hushes = new Float32Array(32); private hushed = new Float32Array(8); private calm = new Float32Array(8);
+  now: Moment = { ...CLOSED }; private way = 1; private goal: number | null = null; private pick: { r: Result; t: number; wait: number; from: Moment } | null = null; private hold_ = 0; /** snow and embers that were let loose fall to the end, whatever is asked next */ private loose = { fall: 1, ember: 1 };
+  private cam = { x: 0, y: -20, z: HIGH }; private him = { x: -.9, y: -6, z: 0, step: 0 }; private speed = 0; private lastRoll = 0; /** how fast the stone is closing */ private shuts = 0; private dust = 0; private side = 1; private thud = 9; private blink = 0; private next = 30; private words: Words[] = []; private told_ = false; private hushes = new Float32Array(32); private hushed = new Float32Array(8); private calm = new Float32Array(8);
   private prog: Record<string, Prog> = {}; private vao: Record<string, WebGLVertexArrayObject> = {}; private runs!: ReturnType<typeof unpack>; private stoneBuffer!: WebGLBuffer; private tex: Record<string, WebGLTexture> = {}; private fbo: Record<string, WebGLFramebuffer> = {}; private sized = ""; private beamKey = ""; private beamM = new Float32Array(16); private moonM = new Float32Array(16);
   /** `at`: how far the page has been scrolled, or null when it tells no story */
   constructor(canvas: HTMLCanvasElement, still: boolean, result: Result, at: number | null) { super(canvas, PLACE, still); this.rigid = true; this.rest_ = ending(result); if (at !== null && !still) { this.way = this.goal = at; this.now = story(at); } else this.now = this.rest_; this.lastRoll = this.now.roll; }
@@ -47,7 +47,7 @@ export class GateWorld extends World {
   hush(list: Words[], tells: boolean) { this.words = list.slice(0, 8); this.told_ = tells; this.wake(); }
   private lit_() { const w = this.way * LONG, S = this.scale; this.keep = []; this.hushes.fill(0); this.words.forEach((k, i) => { const c = k.cue, on = !this.told_ || this.goal === null ? 1 : between(w, c) * (c.length > 2 ? 1 - between(w, c.slice(2)) : 1); this.hushed[i] = on; this.calm[i] = k.panel ? 0 : on; this.hushes.set([(k.x - 16) / S, (k.y - 16) / S, (k.x + k.w + 16) / S, (k.y + k.h + 16) / S], i * 4); if (on > .1) this.keep.push({ x: k.x / S, y: k.y / S, w: k.w / S, h: k.h / S }); }); }
   /** a call was picked: the gate answers, from wherever it is */
-  knock(r: Result) { if (this.still || !this.ready) { this.rest_ = ending(r); this.other(this.rest_); this.wake(); return; } this.let_(); this.pick = { r, t: 0, from: this.now }; this.hold_ = 1; this.wake(); }
+  knock(r: Result) { if (this.still || !this.ready) { this.rest_ = ending(r); this.other(this.rest_); this.wake(); return; } this.let_(); /* a refused call reaches the stone when it has closed, not before */ const wait = r === "shut" ? Math.max(0, closing(this.now.roll) - HIT) : 0; this.pick = { r, t: -wait, wait, from: this.now }; this.hold_ = 1; this.wake(); }
 
   /** another moment at once. Without a living picture the still one changes with it */
   private other(m: Moment) { const old = this.picture; this.now = m; if (!this.ready && this.picture !== old) this.onStill?.(); }
@@ -60,10 +60,12 @@ export class GateWorld extends World {
     if (this.goal !== null && this.way !== this.goal) { const d = this.goal - this.way; this.way = Math.abs(d) < .0002 ? this.goal : this.way + d * (1 - Math.exp(-dt / .12)); busy = true; }
     let m = this.base_();
     if (this.pick) {
-      const k = this.pick; k.t += dt; const c = clip(k.r, Math.min(k.t, TIME[k.r])), b = this.base_(); c.walk = b.walk > 1 ? 1 : b.walk; c.hour = Math.min(2, b.hour); c.snow = Math.max(.7, Math.min(.9, b.snow)); const q = mixed({ ...k.from, call: c.call, light: Math.min(c.light, k.from.light + c.light), fall: c.fall, ember: c.ember }, c, smooth(0, .5, k.t)); if (this.hold_ < 1) q.fall = q.ember = 0;
+      const k = this.pick; k.t += dt; const c = clip(k.r, clamp(k.t, 0, TIME[k.r])), end = ending(k.r).roll, b = this.base_(); c.walk = b.walk > 1 ? 1 : b.walk; c.hour = Math.min(2, b.hour); c.snow = Math.max(.7, Math.min(.9, b.snow)); const q = mixed({ ...k.from, call: c.call, light: Math.min(c.light, k.from.light + c.light), fall: c.fall, ember: c.ember }, c, smooth(0, .5, k.t + k.wait)); /* from one answer straight to the next: a stone that stands open does not close first */ q.roll = end < k.from.roll ? end : Math.max(k.from.roll, c.roll); if (this.hold_ < 1) q.fall = q.ember = 0;
       if (this.hold_ < 1) { this.hold_ -= dt / .5; busy = true; } if (this.hold_ <= 0) { this.pick = null; this.hold_ = 0; } else m = mixed(m, q, smooth(0, 1, this.hold_)); if (k.t < TIME[k.r]) busy = true; else if (this.goal === null) { this.rest_ = q; this.pick = null; }
     }
     for (const [n, v] of [["fall", .4], ["ember", .75]] as const) if (this.loose[n] < 1) { this.loose[n] = Math.min(1, this.loose[n] + dt * v); busy = true; if (m[n] <= 0 || m[n] >= 1) m = { ...m, [n]: this.loose[n] }; else this.loose[n] = 1; }
+    /* the stone never closes at once, whoever asks: it gathers way and rolls shut. Only the last way through belongs to the page alone */
+    if (m.roll < this.now.roll && !m.hole && !this.now.hole) { this.shuts = Math.min(SHUTS, this.shuts + dt * PULL); const roll = Math.max(m.roll, this.now.roll - this.shuts * dt); if (roll > m.roll) { /* no frost before it has closed */ const free = smooth(0, .12, roll); m = { ...m, roll, cold: m.cold * (1 - free), left: mix(m.left, this.now.left, free), right: mix(m.right, this.now.right, free) }; if (m.cold > 0 || free) m.fall = m.ember = 0; busy = true; } else this.shuts = 0; } else this.shuts = 0;
     /* the weight of the stone: dust while it moves, a jolt when it stops */
     const v = dt ? ((m.roll - this.lastRoll) * ROLL) / dt : 0; this.lastRoll = m.roll; if (Math.abs(this.speed) > 1.6 && Math.abs(v) < .5) this.thud = 0; this.speed += (v - this.speed) * (1 - Math.exp(-dt / .05)); if (Math.abs(this.speed) < .02) this.speed = 0; else busy = true; if (Math.abs(v) > .3) this.side = Math.sign(v);
     const want = clamp(Math.abs(this.speed) * .8, 0, 1), old = this.dust; this.dust += (want - this.dust) * (1 - Math.exp(-dt / (want > this.dust ? .08 : .9))); if (this.dust < .012) this.dust = 0; if (this.dust !== old) busy = true; if (this.thud < 1) { this.thud += dt; busy = true; }

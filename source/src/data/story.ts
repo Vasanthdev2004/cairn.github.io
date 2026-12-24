@@ -33,10 +33,10 @@ export const STOPS = [.78, walk(MOMENT.plan), walk(MOMENT.read), walk(MOMENT.edi
 const at = (stop: number, p: number) => walk(p) - STOPS[stop];
 export const LINES: readonly (readonly number[])[] = [
   [0],
-  [0, .05, .09, .13],
-  [0, .03, .05, at(2, MOMENT.lit) - .02, .16, .18, .21],
-  [0, .02, .035, .05, .065, at(3, MOMENT.landed), at(3, MOMENT.landed) + .03, at(3, MOMENT.landed) + .06, at(3, MOMENT.landed) + .1],
-  [0, .04, at(4, MOMENT.failed), at(4, MOMENT.failed) + .06, at(4, MOMENT.fix) - .1, at(4, MOMENT.fix) - .05, at(4, MOMENT.fix), at(4, MOMENT.fix) + .03, at(4, MOMENT.passed) - .08, at(4, MOMENT.passed) - .03],
+  [0, .05, .09, .13, .16],
+  [0, .04, at(2, MOMENT.lit) - .02, at(2, MOMENT.lit) + .03],
+  [0, .03, at(3, MOMENT.landed)],
+  [at(4, MOMENT.failed), at(4, MOMENT.failed) + .06, at(4, MOMENT.fix) - .05, at(4, MOMENT.fix), at(4, MOMENT.passed) - .04],
   [0, .05, .15],
 ], /** and how long it takes at most */ WRITE = .06;
 
