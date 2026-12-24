@@ -4,12 +4,31 @@ The [Cairn Software website](https://cairn.github.io): an independent software s
 
 ## Design
 
-The site is a single static page: `index.html` at the repository root, with no build step and no framework. It carries the Cairn palette (dark slate, coral accent) and Space Grotesk, and its hero is the Cairn mark as an animated canvas: nine dot spheres stacked 1, 3, 5, shaded against a fixed light, turning very slowly (one revolution a minute), locked to the vertical axis, draggable to spin up to a capped top speed. Visitors who prefer reduced motion get the still front pose.
+The page is one night's walk. A small stone robot with a lantern leads from the first screen through the camp, the trail, the gate, the valley and the fire to the summit, and each place explains one part of Cairn. Scrolling tells the whole story, and everything that can be pressed is an extra. Visitors who prefer less motion get the same words and pictures as an ordinary page, and everything the page says about Cairn is in the HTML, so it can be read without a script (only the sample session on the first screen needs one).
 
-- `index.html`: the whole page, styles and script inline.
-- `assets/`: the page's own images and favicons, referenced by `index.html`.
+- `index.html` and `assets/page/`: the built page. Do not edit these by hand.
+- `assets/`: favicons and the picture for shared links.
 - `public/`: static brand assets (avatar, icon, banners), served unchanged.
+- `source/`: what the page is built from. All text stands in `source/src/data/` and `source/src/sections/`. The pictures and shapes in there are finished files.
+
+## Changing the page
+
+```sh
+cd source
+bun install
+bun run dev      # a local preview
+bun run check    # types, with tsrs
+bun run build    # writes index.html and assets/page at the root of the repository
+```
+
+Commit the source together with the built files.
 
 ## Publishing
 
-GitHub Actions assembles `dist/` from `index.html`, `assets/`, and `public/` and publishes it to GitHub Pages on pushes to `main` (see `.github/workflows/deploy.yml`). To preview, serve the repository root with any static file server.
+There is no build step on the server. GitHub Actions assembles `dist/` from `index.html`, `assets/`, and `public/` and publishes it to GitHub Pages on pushes to `main` (see `.github/workflows/deploy.yml`). To preview the built page, serve the repository root with any static file server.
+
+Pull requests that touch the site are checked by `.github/workflows/check.yml`: known vulnerabilities, types, and whether the committed page is the one `source/` builds. The same check runs every Monday. Dependabot opens update pull requests once a month. It does not rebuild the page: before merging one that changes `source/`, run `bun run build` on its branch and commit the result.
+
+## Typefaces
+
+Hubot Sans, one glyph of Mona Sans (the zero) and Iosevka, all under the SIL Open Font License. The licence texts are in `public/fonts/`, and those of the bundled libraries in `public/LICENSES.md`.

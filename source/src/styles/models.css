@@ -1,0 +1,14 @@
+.models { --flame: #ffb547; --sky: linear-gradient(#15104a, #472763 70%, #22143f); }
+.models .set { min-height: calc(900px * var(--z)); padding-top: 100px; padding-bottom: 72px; display: grid; grid-template-columns: minmax(0, 40fr) minmax(0, 60fr); column-gap: 56px; align-items: center; }
+.models .figure { align-self: stretch; margin: -100px 0 -72px calc(var(--m) * -1); }
+.models h2 { max-width: 5.6em; font-size: clamp(64px, 8vw, 208px); line-height: .92; }
+.models .lead { margin-top: 22px; max-width: 31em; font-size: clamp(17px, 1.32vw, 22px); line-height: 1.45; color: #e6dff8; }
+.choice { margin-top: 30px; } .sources { display: grid; gap: 14px; } .sources h3 { margin-bottom: 8px; font-size: 16px; line-height: 1.4; font-weight: 600; color: var(--ink); }
+.names { display: flex; flex-wrap: wrap; gap: 8px; font-size: 23px; line-height: 1.3; letter-spacing: -.022em; word-spacing: 0; }
+.names label { position: relative; cursor: pointer; } .names span { display: block; padding: 5px 14px 6px; background: #0b0a2680; box-shadow: inset 0 0 0 1px #d9cff84d; } .names label:hover span { background: #8f8dff40; }
+.names input { position: absolute; inset: 0; margin: 0; opacity: 0; cursor: pointer; }
+.names input:checked + span { color: var(--flame); background: color-mix(in srgb, var(--flame) 26%, #0b0a26); } .names input:focus-visible + span { outline: 2px solid var(--fire); outline-offset: 2px; }
+.goes { margin-top: 26px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px 32px; font-size: 16px; line-height: 1.4; } .goes span { color: #ddd3f5; } .goes .of { display: block; color: var(--ink); font-weight: 600; } .goes strong { font-weight: 400; }
+.keys { margin-top: 26px; font-size: 17px; line-height: 1.45; color: #ddd3f5; }
+@media (max-width: 900px) { .models .set { grid-template-columns: minmax(0, 1fr); grid-template-rows: 480px auto; padding-top: 0; min-height: 0; } .models .figure { margin: 0 calc(var(--m) * -1); } .models .side { padding-top: 24px; } .models h2 { font-size: calc((100vw - 2 * var(--m)) / 6); } }
+@media (max-width: 600px) { .models .set { grid-template-rows: 300px auto; padding-bottom: 44px; } .models .side { padding-top: 14px; } .models .lead { font-size: 16px; margin-top: 14px; } .choice { margin-top: 14px; } .sources { gap: 4px; } .sources h3 { font-size: 15px; } .names { font-size: 18px; gap: 6px; } .names span { padding: 5px 10px 6px; } .sources h3 { margin-bottom: 5px; } .goes { grid-template-columns: minmax(0, 1fr); } }

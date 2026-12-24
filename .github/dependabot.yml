@@ -1,0 +1,17 @@
+version: 2
+updates:
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    schedule:
+      interval: "monthly"
+    groups:
+      actions:
+        patterns: ["*"]
+  # after these, run `bun run build` in source/ and commit the built page
+  - package-ecosystem: "bun"
+    directory: "/source"
+    schedule:
+      interval: "monthly"
+    groups:
+      site:
+        patterns: ["*"]

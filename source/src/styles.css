@@ -1,0 +1,14 @@
+@import "tailwindcss";
+@import "./styles/base.css";
+@import "./styles/hero.css";
+@import "./styles/menu.css";
+@import "./styles/screen.css";
+@import "./styles/agent.css";
+@import "./styles/control.css";
+@import "./styles/keepgoing.css";
+@import "./styles/models.css";
+@import "./styles/team.css";
+@import "./styles/summit.css";
+@import "./styles/credit.css";
+@import "./styles/story.css";
+@import "./styles/fallback.css";

@@ -1,0 +1,12 @@
+.team { --sky: linear-gradient(#241a58, #7d3c70 62%, #3d1d45); }
+.team .set { min-height: calc(940px * var(--z)); padding-top: 104px; padding-bottom: 56px; display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr) auto; }
+.team h2 { font-size: clamp(40px, 6.2vw, 160px); }
+.team .figure { margin: 24px 0; }
+.people { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 24px; }
+.people h3 { font-size: 24px; font-weight: 550; letter-spacing: -.02em; line-height: 1.25; } .people p { font-size: 16px; line-height: 1.4; color: #f1dcec; text-wrap: balance; } .people li[data-on] h3 { color: var(--fire); }
+.where { display: flex; flex-wrap: wrap; gap: 0 14px; } .where a { min-width: 32px; padding: 8px 6px; margin: -4px -6px; color: #e3c8dd; } .where a:hover { color: var(--ink); text-decoration: underline; text-underline-offset: 4px; text-decoration-color: var(--fire); }
+.join { margin-top: 24px; color: #f7e6f0; } .join a { text-decoration: underline; text-underline-offset: 4px; text-decoration-color: #ffffff70; } .join a:hover { text-decoration-color: var(--fire); }
+/* what the stones mean, in Cairn's own words */
+.team .dark { padding: 104px var(--m) 0; } .promise { font-size: clamp(24px, 2.3vw, 56px); line-height: 1.24; letter-spacing: -.02em; } .promise span { display: block; text-wrap: balance; }
+@media (max-width: 900px) { .team .set { grid-template-rows: auto 380px auto; min-height: 0; } .people { grid-template-columns: minmax(0, 1fr); gap: 0; } .people li { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: baseline; gap: 0 16px; padding: 12px 0; } .people .does { grid-row: 2; grid-column: 1 / -1; } .people .where { grid-row: 1; grid-column: 2; } }
+@media (max-width: 600px) { .team .dark { padding-top: 84px; } .team .set { grid-template-rows: auto 250px auto; padding-top: 48px; padding-bottom: 36px; } .people .where { grid-row: 3; grid-column: 1; } .where a { padding: 10px 6px; margin: 0 -6px; } }
